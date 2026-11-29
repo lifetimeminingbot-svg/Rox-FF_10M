@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#070210">
+<title>ROX FF_10M | Premium Giveaway</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg: #070210;
+  --bg-glow: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.28) 0%, rgba(7, 2, 16, 0) 58%),
+             radial-gradient(circle at 90% 35%, rgba(192, 38, 211, 0.2) 0%, transparent 45%),
+             radial-gradient(circle at 10% 70%, rgba(56, 189, 248, 0.14) 0%, transparent 45%);
+  --surface: rgba(18, 8, 38, 0.88);
+  --surface-2: rgba(28, 12, 58, 0.78);
+  --surface-elevated: #1e0d40;
+  --border: rgba(168, 85, 247, 0.34);
+  --border-strong: rgba(192, 132, 252, 0.62);
+  --text: #ffffff;
+  --text-2: #e2d9f3;
+  --muted: #a796c7;
+  --primary: #8b5cf6;
+  --primary-2: #d946ef;
+  --primary-soft: rgba(139, 92, 246, 0.2);
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --gold: #fbbf24;
+  --gold-2: #f59e0b;
+  --gold-soft: rgba(251, 191, 36, 0.16);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.18);
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.18);
+  --shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.7), 0 0 22px rgba(139, 92, 246, 0.18);
+  --neon-glow: 0 0 18px rgba(168, 85, 247, 0.4), inset 0 0 14px rgba(168, 85, 247, 0.12);
+  --nav-bg: rgba(14, 6, 30, 0.92);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+[data-theme="light"] {
+  --bg: #f3efff;
+  --bg-glow: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18) 0%, transparent 60%);
+  --surface: rgba(255, 255, 255, 0.95);
+  --surface-2: #f6f2ff;
+  --surface-elevated: #ece4ff;
+  --border: rgba(124, 58, 237, 0.18);
+  --border-strong: rgba(124, 58, 237, 0.36);
+  --text: #1a0b38;
+  --text-2: #3b2466;
+  --muted: #6c5794;
+  --primary: #7c3aed;
+  --primary-2: #c026d3;
+  --primary-soft: rgba(124, 58, 237, 0.12);
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --gold: #d97706;
+  --gold-2: #b45309;
+  --gold-soft: rgba(217, 119, 6, 0.14);
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.14);
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.14);
+  --shadow: 0 10px 28px -8px rgba(76, 29, 149, 0.14);
+  --neon-glow: 0 4px 18px rgba(124, 58, 237, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.94);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: var(--bg-glow);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 102px;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; }
+a { color: inherit; text-decoration: none; }
+
+.num-font {
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top App Bar (Neon Cyber Header) */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 22px rgba(139, 92, 246, 0.16);
+}
+
+.header-left-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(139, 92, 246, 0.28));
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 19px;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.3);
+  flex-shrink: 0;
+}
+
+.brand-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-meta h1 {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+  text-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+}
+
+.brand-meta p {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+}
+
+.live-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: livePulse 1.5s infinite;
+}
+
+.live-pill.closed {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: rgba(244, 63, 94, 0.45);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.22);
+}
+
+.live-pill.closed .dot {
+  background: var(--danger);
+  animation: none;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: 15px;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.22);
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icon-btn:active { transform: scale(0.92); }
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+}
+
+/* Main Container */
+.app-main {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 14px 14px 26px;
+}
+
+.page { display: none; }
+.page.active {
+  display: block;
+  animation: pageIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.page-top-left h2 {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.page-top-left p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Neon Banner Carousel */
+.banner-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow), 0 0 24px rgba(168, 85, 247, 0.28);
+  margin-bottom: 16px;
+}
+
+.banner-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.banner-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 3, 24, 0.72);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.banner-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.banner-dot.active {
+  width: 22px;
+  background: #d946ef;
+  box-shadow: 0 0 8px #d946ef;
+}
+
+/* Dashboard Hero: Prize Wing + 3D Podiums + Countdown */
+.dashboard-hero {
+  position: relative;
+  background: linear-gradient(180deg, rgba(25, 10, 56, 0.92) 0%, rgba(13, 5, 30, 0.95) 100%);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 16px 14px 18px;
+  box-shadow: var(--shadow), var(--neon-glow);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+[data-theme="light"] .dashboard-hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f0ff 100%);
+}
+
+.dashboard-hero::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-top-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--success-soft);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.status-badge.closed {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.pool-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Total Prize Pool Wing Banner (Matching Screenshot) */
+.prize-wing-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(66, 20, 128, 0.65), rgba(20, 7, 46, 0.9), rgba(91, 24, 154, 0.55));
+  border: 1.5px solid rgba(192, 132, 252, 0.55);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.35), inset 0 0 18px rgba(192, 132, 252, 0.14);
+}
+
+[data-theme="light"] .prize-wing-card {
+  background: linear-gradient(135deg, #f3e8ff, #ffffff, #fae8ff);
+}
+
+.trophy-glow {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.6));
+}
+
+.prize-center {
+  text-align: left;
+}
+
+.prize-caption {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-2);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.prize-amount-main {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.08;
+  margin-top: 2px;
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.45));
+}
+
+/* 3D Neon Pedestals for 1st, 2nd, 3rd */
+.rank-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-top: 10px;
+}
+
+.rank-box {
+  position: relative;
+  background: linear-gradient(180deg, rgba(38, 16, 76, 0.92) 0%, rgba(16, 6, 36, 0.96) 100%);
+  border-radius: 16px;
+  padding: 20px 6px 12px;
+  text-align: center;
+  border: 1.5px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] .rank-box {
+  background: linear-gradient(180deg, #ffffff 0%, #f3e8ff 100%);
+}
+
+.rank-box.r-gold {
+  border-color: rgba(251, 191, 36, 0.68);
+  box-shadow: 0 10px 22px -6px rgba(251, 191, 36, 0.42), inset 0 -6px 14px rgba(251, 191, 36, 0.16);
+}
+
+.rank-box.r-silver {
+  border-color: rgba(226, 232, 240, 0.58);
+  box-shadow: 0 10px 22px -6px rgba(192, 132, 252, 0.4), inset 0 -6px 14px rgba(192, 132, 252, 0.18);
+}
+
+.rank-box.r-bronze {
+  border-color: rgba(56, 189, 248, 0.58);
+  box-shadow: 0 10px 22px -6px rgba(56, 189, 248, 0.38), inset 0 -6px 14px rgba(56, 189, 248, 0.16);
+}
+
+.rank-box .medal {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.rank-box.r-gold .medal { color: #fbbf24; filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.85)); }
+.rank-box.r-silver .medal { color: #e2e8f0; filter: drop-shadow(0 0 8px rgba(226, 232, 240, 0.75)); }
+.rank-box.r-bronze .medal { color: #fb923c; filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.75)); }
+
+.rank-box .r-label {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 700;
+}
+
+.rank-box .r-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+/* Neon Countdown Panel */
+.countdown-panel {
+  background: linear-gradient(180deg, rgba(24, 9, 52, 0.85), rgba(13, 5, 30, 0.92));
+  border: 1.5px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 14px 12px;
+  box-shadow: inset 0 0 16px rgba(168, 85, 247, 0.18);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+[data-theme="light"] .countdown-panel {
+  background: #f5f0ff;
+}
+
+.countdown-panel.tv-alert {
+  border-color: var(--danger);
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.35), inset 0 0 14px rgba(244, 63, 94, 0.16);
+}
+
+.countdown-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.tv-beacon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c084fc;
+  box-shadow: 0 0 10px #c084fc;
+  animation: tvBlink 1s infinite;
+}
+
+.countdown-panel.tv-alert .tv-beacon {
+  background: var(--danger);
+  box-shadow: 0 0 10px var(--danger);
+}
+
+@keyframes tvBlink {
+  0%, 100% { opacity: 1; transform: scale(1.15); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cd-cell {
+  background: rgba(15, 6, 36, 0.9);
+  border: 1.5px solid rgba(168, 85, 247, 0.45);
+  border-radius: var(--radius-md);
+  padding: 11px 4px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(139, 92, 246, 0.15);
+}
+
+[data-theme="light"] .cd-cell {
+  background: #ffffff;
+}
+
+.cd-cell strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
+}
+
+[data-theme="light"] .cd-cell strong {
+  color: var(--primary);
+  text-shadow: none;
+}
+
+.countdown-panel.tv-alert .cd-cell strong {
+  color: var(--danger);
+  text-shadow: 0 0 12px rgba(244, 63, 94, 0.55);
+}
+
+.cd-cell span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+}
+
+.tick-anim {
+  animation: tvTickPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes tvTickPop {
+  0% { transform: scale(1.16) translateY(-2px); filter: brightness(1.3); }
+  100% { transform: scale(1) translateY(0); filter: brightness(1); }
+}
+
+/* 4-Tile Quick Actions (Matching Screenshot) */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.quick-tile {
+  background: linear-gradient(180deg, rgba(24, 10, 50, 0.92), rgba(14, 5, 32, 0.96));
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 5px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="light"] .quick-tile {
+  background: #ffffff;
+}
+
+.quick-tile:active { transform: scale(0.95); }
+.quick-tile.tile-tg { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 14px rgba(56, 189, 248, 0.18); }
+.quick-tile.tile-yt { border-color: rgba(244, 63, 94, 0.55); box-shadow: 0 0 14px rgba(244, 63, 94, 0.18); }
+.quick-tile.tile-win { border-color: rgba(251, 191, 36, 0.55); box-shadow: 0 0 14px rgba(251, 191, 36, 0.18); }
+.quick-tile.tile-rule { border-color: rgba(96, 165, 250, 0.55); box-shadow: 0 0 14px rgba(96, 165, 250, 0.18); }
+
+.quick-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.quick-icon.q-tg { background: rgba(56, 189, 248, 0.16); color: #38bdf8; filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6)); }
+.quick-icon.q-yt { background: rgba(239, 68, 68, 0.18); color: #ef4444; filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.6)); }
+.quick-icon.q-win { background: rgba(251, 191, 36, 0.18); color: #fbbf24; filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.6)); }
+.quick-icon.q-rule { background: rgba(96, 165, 250, 0.18); color: #60a5fa; filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.6)); }
+
+.quick-tile strong {
+  font-size: 11.2px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Standard Neon Glass Card */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 18px 16px;
+  box-shadow: var(--shadow), var(--neon-glow);
+  margin-bottom: 16px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header h3 {
+  font-size: 16.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-header .sub-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Giveaway Entry Banner Header (Matching Screenshot Gift + Ticket Pill) */
+.entry-banner-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gift-box-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 12px rgba(217, 70, 239, 0.55));
+}
+
+.entry-pill-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(88, 28, 135, 0.8), rgba(126, 34, 206, 0.52));
+  border: 1.5px solid rgba(192, 132, 252, 0.6);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
+  text-align: left;
+}
+
+[data-theme="light"] .entry-pill-bar {
+  background: linear-gradient(90deg, #ede9fe, #fae8ff);
+}
+
+.entry-pill-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ticket-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.18);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.entry-pill-text strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.entry-pill-text span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+
+.entry-pill-arrow {
+  color: var(--text);
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+/* Join Cards */
+.join-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow), var(--neon-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.join-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.join-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.join-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.join-avatar.tg { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+.join-avatar.yt { background: rgba(239, 68, 68, 0.18); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+.join-info h4 {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.join-info p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-chip.not-joined {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.status-chip.pending {
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.status-chip.joined {
+  background: var(--success-soft);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.join-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.join-btn {
+  flex: 1;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.join-btn.yt-btn {
+  background: linear-gradient(135deg, #ef4444, #be123c);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.38);
+}
+
+.join-btn:active { transform: scale(0.97); }
+
+.join-btn.secondary {
+  flex: 0 0 auto;
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+/* Form Elements */
+.field-group { margin-bottom: 14px; }
+
+.field-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+
+.input-box {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-box::placeholder { color: var(--muted); }
+.input-box:focus {
+  border-color: var(--primary-2);
+  box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.22);
+}
+
+/* Payment Selector */
+.pay-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.pay-option {
+  position: relative;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.pay-option:active { transform: scale(0.97); }
+.pay-option.selected {
+  border-color: var(--primary-2);
+  background: rgba(168, 85, 247, 0.24);
+  box-shadow: 0 0 16px rgba(217, 70, 239, 0.35);
+}
+
+.pay-tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font-size: 9px;
+  display: none;
+  place-items: center;
+}
+
+.pay-option.selected .pay-tick { display: grid; }
+
+.pay-logo-frame {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pay-logo-frame.bkash { background: #ffffff; padding: 5px; border: 1px solid rgba(226, 19, 110, 0.28); }
+.pay-logo-frame.nagad { background: #ffffff; padding: 5px; border: 1px solid rgba(237, 28, 36, 0.28); }
+.pay-logo-frame.binance { background: #181a20; padding: 9px; border: 1px solid rgba(240, 185, 11, 0.45); }
+.pay-logo-frame img, .pay-logo-frame svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.pay-option span {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Primary Button */
+.primary-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #7c3aed, #d946ef);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px -4px rgba(217, 70, 239, 0.5);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.primary-btn.submitting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: submitSweep 1.1s linear infinite;
+}
+
+@keyframes submitSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.primary-btn:active { transform: scale(0.98); }
+.primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.notice-strip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  color: #fda4af;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-theme="light"] .notice-strip { color: var(--danger); }
+
+/* Alert Box */
+.alert-box {
+  display: none;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-box.show { display: flex; }
+.alert-box.success {
+  background: var(--success-soft);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.alert-box.error {
+  background: var(--danger-soft);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+[data-theme="light"] .alert-box.success { color: var(--success); }
+[data-theme="light"] .alert-box.error { color: var(--danger); }
+
+/* Recent Activity List */
+.activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.activity-item:last-child { margin-bottom: 0; }
+
+.activity-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.activity-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(139, 92, 246, 0.3));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.activity-title { font-size: 14px; font-weight: 700; }
+.activity-sub { font-size: 12px; color: var(--gold); font-weight: 600; margin-top: 1px; }
+.activity-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* Winners List */
+.winner-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 15px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow), var(--neon-glow);
+}
+
+.winner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.winner-rank {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.winner-name {
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.winner-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.winner-prize { font-size: 16px; font-weight: 800; color: #34d399; }
+
+/* Rules List */
+.rule-item {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  box-shadow: var(--shadow), var(--neon-glow);
+}
+
+.rule-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  color: #c084fc;
+  font-weight: 800;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rule-item.danger {
+  border-color: rgba(244, 63, 94, 0.45);
+  background: var(--danger-soft);
+}
+
+.rule-item.danger .rule-badge {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(244, 63, 94, 0.45);
+  color: var(--danger);
+}
+
+.rule-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.rule-content p { font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
+
+/* Empty State */
+.empty-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-box i {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #c084fc;
+  display: block;
+}
+
+.empty-box p { font-size: 14px; font-weight: 600; }
+
+/* Neon Pill Bottom Navigation (Matching Screenshot) */
+.bottom-nav {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 20px);
+  max-width: 516px;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(139, 92, 246, 0.32);
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-btn i { font-size: 17px; }
+.nav-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translate(-50%, -14px);
+  z-index: 70;
+  max-width: 90%;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow), 0 0 18px rgba(168, 85, 247, 0.4);
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast-box"><i class="fa-solid fa-circle-info"></i><span id="toast-text"></span></div>
+
+<!-- Top App Bar -->
+<header class="app-header">
+  <div class="header-left-group">
+    <button class="icon-btn" type="button" data-goto="rules" aria-label="Menu Rules">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="live-pill" id="header-status"><span class="dot"></span><span id="header-status-text">Live</span></div>
+  </div>
+
+  <div class="brand-wrap">
+    <div class="brand-avatar" id="brand-logo"><i class="fa-solid fa-crown"></i></div>
+    <div class="brand-meta">
+      <h1 id="brand-title">ROX FF_10M</h1>
+      <p id="brand-sub">Premium Giveaway</p>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme Switch">
+      <i class="fa-solid fa-sun" id="theme-icon"></i>
+    </button>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- PAGE 1: HOME / DASHBOARD -->
+  <section class="page active" id="page-home">
+    <!-- Banner Slider -->
+    <div class="banner-card" id="banner-box">
+      <div class="banner-track" id="banner-track"></div>
+      <div class="banner-dots" id="banner-dots"></div>
+    </div>
+
+    <!-- Prize Pool, 3D Pedestals & Countdown Dashboard -->
+    <div class="dashboard-hero">
+      <div class="hero-top-row">
+        <div class="status-badge" id="status-badge"><i class="fa-solid fa-circle-check"></i><span>GIVEAWAY ACTIVE</span></div>
+        <span class="pool-tag">মোট পুরস্কার পুল</span>
+      </div>
+
+      <!-- Winged Trophy + Total Prize Pool -->
+      <div class="prize-wing-card">
+        <div class="trophy-glow">
+          <svg width="62" height="62" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldTrophy" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FEF08A"/>
+                <stop offset="0.5" stop-color="#FBBF24"/>
+                <stop offset="1" stop-color="#B45309"/>
+              </linearGradient>
+            </defs>
+            <path d="M18 14H46V26C46 33.732 39.732 40 32 40C24.268 40 18 33.732 18 26V14Z" fill="url(#goldTrophy)"/>
+            <path d="M18 17H11C9.895 17 9 17.895 9 19V22C9 26.418 12.582 30 17 30H18.5" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M46 17H53C54.105 17 55 17.895 55 19V22C55 26.418 51.418 30 47 30H45.5" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="29" y="39" width="6" height="10" fill="#D97706"/>
+            <rect x="20" y="49" width="24" height="6" rx="2.5" fill="url(#goldTrophy)"/>
+            <path d="M32 19L34.2 23.4L39 24.1L35.5 27.5L36.3 32.3L32 30L27.7 32.3L28.5 27.5L25 24.1L29.8 23.4L32 19Z" fill="#FFFBEB"/>
+          </svg>
+        </div>
+        <div class="prize-center">
+          <div class="prize-caption">Total Prize Pool</div>
+          <div class="prize-amount-main num-font">৳<span id="ui-total-prize">2000</span></div>
+        </div>
+      </div>
+
+      <!-- 3D Neon Pedestals -->
+      <div class="rank-strip">
+        <div class="rank-box r-gold">
+          <div class="medal"><i class="fa-solid fa-crown"></i></div>
+          <div class="r-label">1st</div>
+          <div class="r-val num-font">৳<span id="ui-p1">1000</span></div>
+        </div>
+        <div class="rank-box r-silver">
+          <div class="medal"><i class="fa-solid fa-crown"></i></div>
+          <div class="r-label">2nd</div>
+          <div class="r-val num-font">৳<span id="ui-p2">600</span></div>
+        </div>
+        <div class="rank-box r-bronze">
+          <div class="medal"><i class="fa-solid fa-crown"></i></div>
+          <div class="r-label">3rd</div>
+          <div class="r-val num-font">৳<span id="ui-p3">400</span></div>
+        </div>
+      </div>
+
+      <!-- Neon Countdown -->
+      <div class="countdown-panel" id="countdown-panel">
+        <div class="countdown-label" id="countdown-label">
+          <span class="tv-beacon"></span>
+          <i class="fa-regular fa-clock"></i>
+          <span id="countdown-title">গিভঅ্যাওয়ে শেষ হতে বাকি</span>
+        </div>
+        <div class="countdown-grid">
+          <div class="cd-cell"><strong class="num-font" id="cd-days">00</strong><span>Days</span></div>
+          <div class="cd-cell"><strong class="num-font" id="cd-hours">00</strong><span>Hours</span></div>
+          <div class="cd-cell"><strong class="num-font" id="cd-mins">00</strong><span>Min</span></div>
+          <div class="cd-cell"><strong class="num-font" id="cd-secs">00</strong><span>Sec</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Quick Action Neon Tiles -->
+    <div class="quick-grid">
+      <button class="quick-tile tile-tg" type="button" data-goto="join">
+        <div class="quick-icon q-tg"><i class="fa-brands fa-telegram"></i></div>
+        <strong>Join Telegram</strong>
+      </button>
+      <button class="quick-tile tile-yt" type="button" data-goto="join">
+        <div class="quick-icon q-yt"><i class="fa-brands fa-youtube"></i></div>
+        <strong>Subscribe YouTube</strong>
+      </button>
+      <button class="quick-tile tile-win" type="button" data-goto="winners">
+        <div class="quick-icon q-win"><i class="fa-solid fa-trophy"></i></div>
+        <strong>Winners</strong>
+      </button>
+      <button class="quick-tile tile-rule" type="button" data-goto="rules">
+        <div class="quick-icon q-rule"><i class="fa-solid fa-shield-halved"></i></div>
+        <strong>Rules</strong>
+      </button>
+    </div>
+
+    <!-- Entry Form Card (With Gift + Ticket Pill Header) -->
+    <div class="card">
+      <div class="entry-banner-row">
+        <div class="gift-box-icon" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="giftBox" x1="12" y1="22" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#C026D3"/>
+                <stop offset="1" stop-color="#6D28D9"/>
+              </linearGradient>
+              <linearGradient id="giftRibbon" x1="18" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE047"/>
+                <stop offset="1" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+            <rect x="13" y="27" width="38" height="27" rx="5" fill="url(#giftBox)"/>
+            <rect x="10" y="20" width="44" height="10" rx="3.5" fill="#A855F7" stroke="#E9D5FF" stroke-width="1.2"/>
+            <rect x="28.5" y="20" width="7" height="34" fill="url(#giftRibbon)"/>
+            <path d="M32 20C27 12 18 11 19 17C19.6 20.5 26 20.5 32 20Z" fill="url(#giftRibbon)"/>
+            <path d="M32 20C37 12 46 11 45 17C44.4 20.5 38 20.5 32 20Z" fill="url(#giftRibbon)"/>
+          </svg>
+        </div>
+
+        <button type="button" class="entry-pill-bar" onclick="document.getElementById('inp-name').focus()">
+          <div class="entry-pill-left">
+            <div class="ticket-badge"><i class="fa-solid fa-ticket"></i></div>
+            <div class="entry-pill-text">
+              <strong>Giveaway Entry</strong>
+              <span>Fill the form and join the giveaway</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-right entry-pill-arrow"></i>
+        </button>
+      </div>
+
+      <div id="form-msg" class="alert-box"></div>
+
+      <form id="entry-form">
+        <div class="field-group">
+          <label for="inp-name">Your Name</label>
+          <input class="input-box" id="inp-name" type="text" maxlength="50" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="field-group">
+          <label for="inp-yt">YouTube Name / Channel Link</label>
+          <input class="input-box" id="inp-yt" type="text" maxlength="150" placeholder="Enter your YouTube channel name" required>
+        </div>
+
+        <div class="field-group">
+          <label>Select Payment Method</label>
+          <div class="pay-selector" id="payment-grid">
+            <button type="button" class="pay-option" data-method="bKash">
+              <div class="pay-tick"><i class="fa-solid fa-check"></i></div>
+              <div class="pay-logo-frame bkash">
+                <img
+                  src="https://images.seeklogo.com/logo-png/38/1/bkash-logo-png_seeklogo-382709.png"
+                  alt="bKash"
+                  onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://www.logo.wine/a/logo/BKash/BKash-Logo.wine.svg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+                <svg style="display:none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="20,7 36,25 22,32" fill="#E2136E"/><polygon points="22,32 36,25 41,35 24,42" fill="#D11265"/><polygon points="6,37 22,32 24,42" fill="#9E0B4A"/><polygon points="24,42 16,56 34,44" fill="#E2136E"/><polygon points="36,25 48,19 45,29 41,35" fill="#E2136E"/><polygon points="48,19 59,23 45,28" fill="#C00F5D"/></svg>
+              </div>
+              <span>bKash</span>
+            </button>
+
+            <button type="button" class="pay-option" data-method="Nagad">
+              <div class="pay-tick"><i class="fa-solid fa-check"></i></div>
+              <div class="pay-logo-frame nagad">
+                <img
+                  src="https://images.seeklogo.com/logo-png/35/1/nagad-logo-png_seeklogo-355240.png"
+                  alt="Nagad"
+                  onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
+                <svg style="display:none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="26" fill="#F25C22"/><circle cx="32" cy="32" r="14" fill="#FFF"/><circle cx="32" cy="32" r="7" fill="#ED1C24"/></svg>
+              </div>
+              <span>Nagad</span>
+            </button>
+
+            <button type="button" class="pay-option" data-method="Binance">
+              <div class="pay-tick"><i class="fa-solid fa-check"></i></div>
+              <div class="pay-logo-frame binance">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="Binance">
+                  <path fill="#F0B90B" d="M16.624 13.92l2.717 2.716-7.353 7.353-7.352-7.352 2.717-2.717 4.636 4.66 4.635-4.66zm4.637-4.636L24 12l-2.715 2.716L18.568 12l2.693-2.716zm-9.272 0l2.716 2.692-2.717 2.717L9.272 12l2.716-2.715zm-9.273 0L5.41 12l-2.692 2.692L0 12l2.716-2.716zM11.99.01l7.352 7.33-2.717 2.715-4.636-4.636-4.635 4.66-2.717-2.717L11.99.01z"/>
+                </svg>
+              </div>
+              <span>Binance</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label id="lbl-pay" for="inp-pay">Payment Number / ID</label>
+          <input class="input-box" id="inp-pay" type="text" maxlength="50" placeholder="Select payment method first" required>
+        </div>
+
+        <button type="submit" class="primary-btn" id="submit-btn">
+          <i class="fa-solid fa-paper-plane"></i> Submit Entry
+        </button>
+
+        <div class="notice-strip" id="entry-status-note">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>সঠিক তথ্য না দিলে বিজয়ী হলেও পুরস্কার পাবেন না।</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Recent Activity Preview -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-bolt" style="color:#c084fc"></i> Recent Activity</h3>
+        <button class="sub-link" type="button" data-goto="winners">View All <i class="fa-solid fa-arrow-right" style="font-size:11px"></i></button>
+      </div>
+      <div id="recent-activity-list">
+        <div class="empty-box" style="padding:20px 12px;">
+          <p>সাম্প্রতিক কোনো আপডেট নেই।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: JOIN SECTION -->
+  <section class="page" id="page-join">
+    <div class="page-top">
+      <div class="page-top-left">
+        <h2>Join Community</h2>
+        <p>অফিসিয়াল চ্যানেলে যুক্ত হয়ে আপডেট ও উইনার প্রুফ দেখুন</p>
+      </div>
+    </div>
+
+    <div class="join-card">
+      <div class="join-top">
+        <div class="join-brand">
+          <div class="join-avatar tg"><i class="fa-brands fa-telegram"></i></div>
+          <div class="join-info">
+            <h4>Official Telegram Channel</h4>
+            <p>গিভঅ্যাওয়ে রেজাল্ট, লাইভ আপডেট ও পেমেন্ট প্রুফ সবার আগে পাবেন।</p>
+          </div>
+        </div>
+        <span class="status-chip not-joined" id="tg-status-chip">
+          <i class="fa-regular fa-circle"></i> Not Joined
+        </span>
+      </div>
+
+      <div class="join-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="join-btn" id="telegram-btn">
+          <i class="fa-brands fa-telegram"></i> Join Telegram Channel
+        </a>
+        <button type="button" class="join-btn secondary" id="tg-check-btn">
+          <i class="fa-solid fa-check"></i> Mark Joined
+        </button>
+      </div>
+    </div>
+
+    <div class="join-card">
+      <div class="join-top">
+        <div class="join-brand">
+          <div class="join-avatar yt"><i class="fa-brands fa-youtube"></i></div>
+          <div class="join-info">
+            <h4>@roxff_10M (YouTube)</h4>
+            <p>অফিসিয়াল YouTube চ্যানেল সাবস্ক্রাইব করে নতুন ভিডিও ও গিভঅ্যাওয়ে দেখুন।</p>
+          </div>
+        </div>
+        <span class="status-chip not-joined" id="yt-status-chip">
+          <i class="fa-regular fa-circle"></i> Not Joined
+        </span>
+      </div>
+
+      <div class="join-actions">
+        <a href="https://www.youtube.com/@roxff_10M" target="_blank" rel="noopener noreferrer" class="join-btn yt-btn" id="youtube-btn">
+          <i class="fa-brands fa-youtube"></i> Subscribe @roxff_10M
+        </a>
+        <button type="button" class="join-btn secondary" id="yt-check-btn">
+          <i class="fa-solid fa-check"></i> Subscribed
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-circle-info" style="color:#c084fc"></i> Join নির্দেশিকা</h3>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-2);line-height:1.6;">
+        ১. <strong>Join Telegram Channel</strong> এবং <strong>@roxff_10M</strong> YouTube চ্যানেলে যুক্ত হন।<br>
+        ২. স্ট্যাটাস আপডেট করতে পাশে থাকা চেক বাটনে চাপুন।<br>
+        ৩. ইভেন্ট চালু থাকলে হোম ট্যাবে গিয়ে সঠিক তথ্য দিয়ে এন্ট্রি জমা দিন।
+      </p>
+    </div>
+  </section>
+
+  <!-- PAGE 3: WINNERS -->
+  <section class="page" id="page-winners">
+    <div class="page-top">
+      <div class="page-top-left">
+        <h2>Winners List</h2>
+        <p>ঘোষিত বিজয়ীদের তালিকা ও পুরস্কারের পরিমাণ</p>
+      </div>
+    </div>
+
+    <div id="winners-list">
+      <div class="empty-box">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>লোড হচ্ছে...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: RULES -->
+  <section class="page" id="page-rules">
+    <div class="page-top">
+      <div class="page-top-left">
+        <h2>গিভঅ্যাওয়ে নিয়মাবলি</h2>
+        <p>অংশগ্রহণ করার আগে নিচের নিয়মগুলো ভালোভাবে অনুসরণ করুন</p>
+      </div>
+    </div>
+
+    <div class="rule-item">
+      <div class="rule-badge num-font">01</div>
+      <div class="rule-content">
+        <h4>সম্পূর্ণ ফ্রি এন্ট্রি</h4>
+        <p>এই গিভঅ্যাওয়েতে অংশগ্রহণ করতে কোনো ধরনের টাকা বা ফি লাগবে না। এটি সবার জন্য ১০০% ফ্রি।</p>
+      </div>
+    </div>
+
+    <div class="rule-item">
+      <div class="rule-badge num-font">02</div>
+      <div class="rule-content">
+        <h4>সঠিক ও আসল তথ্য প্রদান</h4>
+        <p>আপনার আসল নাম, ইউটিউব চ্যানেলের সঠিক নাম বা লিংক এবং সচল bKash / Nagad নম্বর অথবা Binance UID সঠিকভাবে দিন।</p>
+      </div>
+    </div>
+
+    <div class="rule-item">
+      <div class="rule-badge num-font">03</div>
+      <div class="rule-content">
+        <h4>টেলিগ্রাম ও ইউটিউব শর্ত</h4>
+        <p>অবশ্যই আমাদের ইউটিউব চ্যানেল (@roxff_10M) সাবস্ক্রাইব করা থাকতে হবে এবং অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন থাকতে হবে।</p>
+      </div>
+    </div>
+
+    <div class="rule-item">
+      <div class="rule-badge num-font">04</div>
+      <div class="rule-content">
+        <h4>একজনের জন্য একটিই এন্ট্রি</h4>
+        <p>একজন ব্যক্তি কেবলমাত্র একবারই এন্ট্রি দিতে পারবেন। একই নম্বর বা আইডি দিয়ে একাধিক এন্ট্রি দিলে তা বাতিল হয়ে যাবে।</p>
+      </div>
+    </div>
+
+    <div class="rule-item danger">
+      <div class="rule-badge"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="rule-content">
+        <h4>গুরুত্বপূর্ণ সতর্কতা</h4>
+        <p>ইভেন্ট শেষ হওয়ার পর ১২ ঘণ্টার Disqualification/Result সময়ে নতুন এন্ট্রি বন্ধ থাকবে এবং ভুল/ভুয়া তথ্য দিলে বিজয়ী হলেও পুরস্কার বাতিল করা হবে।</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" aria-label="Primary Navigation">
+  <button class="nav-btn active" type="button" data-page="home">
+    <i class="fa-solid fa-house"></i>
+    <span>Home</span>
+  </button>
+  <button class="nav-btn" type="button" data-page="join">
+    <i class="fa-solid fa-paper-plane"></i>
+    <span>Join</span>
+  </button>
+  <button class="nav-btn" type="button" data-page="winners">
+    <i class="fa-solid fa-trophy"></i>
+    <span>Winners</span>
+  </button>
+  <button class="nav-btn" type="button" data-page="rules">
+    <i class="fa-solid fa-shield-halved"></i>
+    <span>Rules</span>
+  </button>
+</nav>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getFirestore, collection, addDoc, doc, onSnapshot, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAj5UW69Ed6BNTZ7uKRjXYF5hCsKoWJyeE",
+  authDomain: "monvex-660f1.firebaseapp.com",
+  projectId: "monvex-660f1",
+  storageBucket: "monvex-660f1.firebasestorage.app",
+  messagingSenderId: "980809538898",
+  appId: "1:980809538898:web:5b176771596b0284b22e8b",
+  measurementId: "G-JGDWKHNKCN"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const DISQUALIFICATION_MS = 12 * 60 * 60 * 1000;
+
+let selectedMethod = "";
+let appConfig = {};
+let bannerTimer = null;
+let countdownTimer = null;
+let toastTimer = null;
+let isEntryWindowOpen = true;
+
+function showToast(text, icon = "fa-circle-check") {
+  const box = $("toast-box");
+  $("toast-text").textContent = text;
+  box.querySelector("i").className = `fa-solid ${icon}`;
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+}
+
+const savedTheme = localStorage.getItem("rox_theme") || "dark";
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("rox_theme", theme);
+  $("theme-icon").className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#070210" : "#f3efff");
+}
+applyTheme(savedTheme);
+
+$("theme-toggle").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  showToast(next === "dark" ? "Dark Mode চালু হয়েছে" : "Light Mode চালু হয়েছে");
+});
+
+function navigateTo(pageName) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+  const targetPage = $("page-" + pageName);
+  if (targetPage) targetPage.classList.add("active");
+
+  const activeNav = document.querySelector(`.nav-btn[data-page="${pageName}"]`);
+  if (activeNav) activeNav.classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => navigateTo(btn.dataset.page));
+});
+
+document.querySelectorAll("[data-goto]").forEach(el => {
+  el.addEventListener("click", () => navigateTo(el.dataset.goto));
+});
+
+const TG_JOIN_KEY = "rox_tg_joined_state";
+const YT_JOIN_KEY = "rox_yt_joined_state";
+
+function renderJoinStatus() {
+  const tgState = localStorage.getItem(TG_JOIN_KEY) || "not-joined";
+  const tgChip = $("tg-status-chip");
+  if (tgChip) {
+    tgChip.className = tgState === "joined" ? "status-chip joined" : "status-chip not-joined";
+    tgChip.innerHTML = tgState === "joined"
+      ? '<i class="fa-solid fa-circle-check"></i> Joined'
+      : '<i class="fa-regular fa-circle"></i> Not Joined';
+  }
+
+  const ytState = localStorage.getItem(YT_JOIN_KEY) || "not-joined";
+  const ytChip = $("yt-status-chip");
+  if (ytChip) {
+    ytChip.className = ytState === "joined" ? "status-chip joined" : "status-chip not-joined";
+    ytChip.innerHTML = ytState === "joined"
+      ? '<i class="fa-solid fa-circle-check"></i> Joined'
+      : '<i class="fa-regular fa-circle"></i> Not Joined';
+  }
+}
+renderJoinStatus();
+
+$("tg-check-btn").addEventListener("click", () => {
+  localStorage.setItem(TG_JOIN_KEY, "joined");
+  renderJoinStatus();
+  showToast("Telegram Join স্ট্যাটাস Joined হিসেবে সেভ হয়েছে");
+});
+
+$("yt-check-btn").addEventListener("click", () => {
+  localStorage.setItem(YT_JOIN_KEY, "joined");
+  renderJoinStatus();
+  showToast("@roxff_10M YouTube স্ট্যাটাস Joined হিসেবে সেভ হয়েছে");
+});
+
+document.querySelectorAll(".pay-option").forEach(card => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".pay-option").forEach(c => c.classList.remove("selected"));
+    card.classList.add("selected");
+    selectedMethod = card.dataset.method;
+
+    const inpPay = $("inp-pay");
+    if (selectedMethod === "Binance") {
+      $("lbl-pay").textContent = "Binance Pay / UID";
+      inpPay.placeholder = "Enter your Binance UID";
+      inpPay.setAttribute("inputmode", "numeric");
+    } else {
+      $("lbl-pay").textContent = selectedMethod + " Number";
+      inpPay.placeholder = "01XXXXXXXXX";
+      inpPay.setAttribute("inputmode", "tel");
+    }
+    inpPay.focus();
+  });
+});
+
+onSnapshot(doc(db, "app_data", "config"), snap => {
+  if (!snap.exists()) return;
+  appConfig = snap.data();
+
+  $("ui-total-prize").textContent = appConfig.totalPrize || 2000;
+  $("ui-p1").textContent = appConfig.prize1 || 1000;
+  $("ui-p2").textContent = appConfig.prize2 || 600;
+  $("ui-p3").textContent = appConfig.prize3 || 400;
+  $("telegram-btn").href = appConfig.telegramLink || "#";
+  $("brand-title").textContent = appConfig.brandTitle || "ROX FF_10M";
+  $("brand-sub").textContent = appConfig.brandSub || "Premium Giveaway";
+
+  if (appConfig.logoURL) {
+    $("brand-logo").innerHTML = `<img src="${appConfig.logoURL}" alt="Brand Logo">`;
+  }
+
+  const bannersToRender = Array.isArray(appConfig.bannerImages)
+    ? appConfig.bannerImages.slice(0, 5)
+    : [];
+  const sliderCfg = appConfig.bannerSlider && typeof appConfig.bannerSlider === "object"
+    ? appConfig.bannerSlider
+    : { autoSlide: true, intervalSec: 4 };
+
+  renderBanners(bannersToRender, sliderCfg);
+  startCountdown(appConfig.endTime);
+});
+
+function renderBanners(banners, sliderCfg = { autoSlide: true, intervalSec: 4 }) {
+  const box = $("banner-box");
+  const track = $("banner-track");
+  const dots = $("banner-dots");
+  track.innerHTML = "";
+  dots.innerHTML = "";
+
+  if (bannerTimer) clearInterval(bannerTimer);
+
+  const validBanners = Array.isArray(banners)
+    ? banners.map(item => (typeof item === "string" ? item.trim() : String(item?.image || "").trim())).filter(Boolean).slice(0, 5)
+    : [];
+
+  if (validBanners.length === 0) {
+    box.style.display = "none";
+    return;
+  }
+
+  box.style.display = "";
+
+  validBanners.forEach((imageUrl, i) => {
+    const slide = document.createElement("div");
+    slide.className = "banner-slide";
+    slide.innerHTML = `<img src="${imageUrl}" alt="Giveaway Banner ${i + 1}">`;
+    track.appendChild(slide);
+
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "banner-dot" + (i === 0 ? " active" : "");
+    dot.setAttribute("aria-label", `Slide ${i + 1}`);
+    dot.onclick = () => { moveSlide(i); restartTimer(); };
+    dots.appendChild(dot);
+  });
+
+  let current = 0;
+  track.style.transform = "translateX(0%)";
+
+  function moveSlide(index) {
+    current = index;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.querySelectorAll(".banner-dot").forEach((d, i) => d.classList.toggle("active", i === current));
+  }
+
+  const autoSlide = sliderCfg.autoSlide !== false;
+  const delayMs = Math.max(2, Math.min(30, Number(sliderCfg.intervalSec) || 4)) * 1000;
+
+  function restartTimer() {
+    if (bannerTimer) clearInterval(bannerTimer);
+    if (!autoSlide || validBanners.length <= 1) return;
+    bannerTimer = setInterval(() => {
+      current = (current + 1) % validBanners.length;
+      moveSlide(current);
+    }, delayMs);
+  }
+
+  let startX = 0;
+  box.ontouchstart = e => { startX = e.touches[0].clientX; };
+  box.ontouchend = e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40 && validBanners.length > 1) {
+      current = diff > 0
+        ? (current + 1) % validBanners.length
+        : (current - 1 + validBanners.length) % validBanners.length;
+      moveSlide(current);
+      restartTimer();
+    }
+  };
+
+  restartTimer();
+}
+
+function setDigit(el, val) {
+  if (el.textContent !== val) {
+    el.textContent = val;
+    el.classList.remove("tick-anim");
+    void el.offsetWidth;
+    el.classList.add("tick-anim");
+  }
+}
+
+function setCountdownDisplay(ms) {
+  const safeMs = Math.max(0, ms);
+  setDigit($("cd-days"), String(Math.floor(safeMs / 86400000)).padStart(2, "0"));
+  setDigit($("cd-hours"), String(Math.floor((safeMs % 86400000) / 3600000)).padStart(2, "0"));
+  setDigit($("cd-mins"), String(Math.floor((safeMs % 3600000) / 60000)).padStart(2, "0"));
+  setDigit($("cd-secs"), String(Math.floor((safeMs % 60000) / 1000)).padStart(2, "0"));
+}
+
+function startCountdown(endTime) {
+  if (countdownTimer) clearInterval(countdownTimer);
+  if (!endTime) return;
+  const end = new Date(endTime).getTime();
+  if (!Number.isFinite(end)) return;
+  const disqEnd = end + DISQUALIFICATION_MS;
+
+  function update() {
+    const now = Date.now();
+    const panel = $("countdown-panel");
+    const note = $("entry-status-note");
+
+    if (now < end) {
+      isEntryWindowOpen = true;
+      panel.classList.remove("tv-alert");
+      $("countdown-title").textContent = "গিভঅ্যাওয়ে শেষ হতে বাকি";
+      $("header-status-text").textContent = "Live";
+      $("header-status").classList.remove("closed");
+      $("status-badge").className = "status-badge";
+      $("status-badge").innerHTML = '<i class="fa-solid fa-circle-check"></i><span>GIVEAWAY ACTIVE</span>';
+      $("submit-btn").disabled = false;
+      note.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>সঠিক তথ্য না দিলে বিজয়ী হলেও পুরস্কার পাবেন না।</span>';
+      setCountdownDisplay(end - now);
+      return;
+    }
+
+    if (now < disqEnd) {
+      isEntryWindowOpen = false;
+      panel.classList.add("tv-alert");
+      $("countdown-title").textContent = "১২ ঘণ্টার Disqualification / Result সময় বাকি";
+      $("header-status-text").textContent = "12h Hold";
+      $("header-status").classList.add("closed");
+      $("status-badge").className = "status-badge closed";
+      $("status-badge").innerHTML = '<i class="fa-solid fa-hourglass-half"></i><span>12H RESULT &amp; LOCK</span>';
+      $("submit-btn").disabled = true;
+      note.innerHTML = '<i class="fa-solid fa-lock"></i><span>১২ ঘণ্টার সময় শেষ না হওয়া পর্যন্ত নতুন ইভেন্টে জয়েন করা যাবে না।</span>';
+      setCountdownDisplay(disqEnd - now);
+      return;
+    }
+
+    isEntryWindowOpen = true;
+    panel.classList.remove("tv-alert");
+    $("countdown-title").textContent = "১২ ঘণ্টার সময় শেষ — পরবর্তী এন্ট্রি প্রস্তুত";
+    $("header-status-text").textContent = "Ready";
+    $("header-status").classList.remove("closed");
+    $("status-badge").className = "status-badge";
+    $("status-badge").innerHTML = '<i class="fa-solid fa-unlock"></i><span>NEXT ENTRY OPEN</span>';
+    $("submit-btn").disabled = false;
+    note.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>১২ ঘণ্টার সময় শেষ হয়েছে। এখন পরবর্তী এন্ট্রি দিতে পারবেন।</span>';
+    setCountdownDisplay(0);
+  }
+
+  update();
+  countdownTimer = setInterval(update, 1000);
+}
+
+$("entry-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("form-msg");
+  msg.className = "alert-box";
+  msg.innerHTML = "";
+
+  if (!isEntryWindowOpen) {
+    msg.innerHTML = '<i class="fa-solid fa-lock"></i><span>১২ ঘণ্টার Disqualification সময় চলাকালীন নতুন এন্ট্রি দেওয়া যাবে না।</span>';
+    msg.className = "alert-box error show";
+    return;
+  }
+
+  const name = $("inp-name").value.trim();
+  const yt = $("inp-yt").value.trim();
+  const payId = $("inp-pay").value.trim();
+
+  if (!name || !yt || !selectedMethod || !payId) {
+    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>দয়া করে পেমেন্ট মেথড সিলেক্ট করে সব ঘর পূরণ করুন।</span>';
+    msg.className = "alert-box error show";
+    return;
+  }
+
+  $("submit-btn").disabled = true;
+  $("submit-btn").classList.add("submitting");
+  $("submit-btn").innerHTML = '<i class="fa-solid fa-shield-halved fa-spin"></i> Verifying Entry...';
+
+  try {
+    const entriesRef = collection(db, "app_data_entries");
+    const dup = await getDocs(query(entriesRef, where("payIdNormalized", "==", payId.toLowerCase()), limit(1)));
+    if (!dup.empty) throw new Error("এই পেমেন্ট নম্বর/আইডি দিয়ে আগেই এন্ট্রি দেওয়া হয়েছে!");
+
+    await addDoc(entriesRef, {
+      name,
+      youtube: yt,
+      method: selectedMethod,
+      payId,
+      payIdNormalized: payId.toLowerCase(),
+      timestamp: new Date().toISOString(),
+      status: "pending"
+    });
+
+    msg.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>অভিনন্দন! আপনার এন্ট্রি সফলভাবে জমা হয়েছে।</span>';
+    msg.className = "alert-box success show";
+    showToast("এন্ট্রি সফলভাবে জমা হয়েছে!");
+    $("entry-form").reset();
+    document.querySelectorAll(".pay-option").forEach(c => c.classList.remove("selected"));
+    selectedMethod = "";
+    $("lbl-pay").textContent = "Payment Number / ID";
+    $("inp-pay").placeholder = "Select payment method first";
+  } catch (err) {
+    msg.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i><span>${err.message || "সমস্যা হয়েছে, আবার চেষ্টা করুন।"}</span>`;
+    msg.className = "alert-box error show";
+  } finally {
+    $("submit-btn").disabled = !isEntryWindowOpen;
+    $("submit-btn").classList.remove("submitting");
+    $("submit-btn").innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Entry';
+  }
+});
+
+onSnapshot(collection(db, "app_data_winners"), snap => {
+  const list = $("winners-list");
+  const recentBox = $("recent-activity-list");
+  list.innerHTML = "";
+
+  if (snap.empty) {
+    list.innerHTML = `
+      <div class="empty-box">
+        <i class="fa-solid fa-trophy"></i>
+        <p>এখনো বিজয়ী ঘোষণা করা হয়নি।</p>
+      </div>`;
+    recentBox.innerHTML = `
+      <div class="empty-box" style="padding:20px 12px;">
+        <p>বিজয়ী ঘোষণা হলে এখানে সাম্প্রতিক আপডেট দেখা যাবে।</p>
+      </div>`;
+    return;
+  }
+
+  const sortedDocs = snap.docs.sort((a, b) => a.data().rank - b.data().rank);
+  recentBox.innerHTML = "";
+
+  sortedDocs.forEach((docItem, idx) => {
+    const w = docItem.data();
+    const maskedId = w.payId && w.payId.length > 4 ? w.payId.slice(0, 4) + "***" : "***";
+
+    const div = document.createElement("div");
+    div.className = "winner-card";
+    div.innerHTML = `
+      <div class="winner-left">
+        <div class="winner-rank num-font">#${w.rank}</div>
+        <div>
+          <div class="winner-name">${w.name} <i class="fa-solid fa-circle-check" style="color:var(--accent);font-size:13px;"></i></div>
+          <div class="winner-meta">${w.method} · ${maskedId}</div>
+        </div>
+      </div>
+      <div class="winner-prize num-font">৳${w.amount}</div>
+    `;
+    list.appendChild(div);
+
+    if (idx < 3) {
+      const act = document.createElement("div");
+      act.className = "activity-item";
+      act.innerHTML = `
+        <div class="activity-left">
+          <div class="activity-badge num-font">#${w.rank}</div>
+          <div>
+            <div class="activity-title">${w.name}</div>
+            <div class="activity-sub">Won ৳${w.amount} • ${w.method}</div>
+          </div>
+        </div>
+        <span class="activity-time">Winner</span>
+      `;
+      recentBox.appendChild(act);
+    }
+  });
+});
+</script>
+</body>
+</html>
