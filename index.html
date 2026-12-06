@@ -815,7 +815,7 @@ a { color: inherit; text-decoration: none; }
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import {
   getFirestore, collection, addDoc, doc, setDoc, getDoc,
-  onSnapshot, getDocs, query, where, limit, increment
+  onSnapshot, getDocs, query, where, limit, increment, enableIndexedDbPersistence
 } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -830,6 +830,15 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+// অফলাইন সাপোর্ট চালু করা
+enableIndexedDbPersistence(db).catch((err) => {
+  if (err.code == 'failed-precondition') {
+    console.warn("একাধিক ট্যাবে অফলাইন সাপোর্ট কাজ করবে না।");
+  } else if (err.code == 'unimplemented') {
+    console.warn("আপনার ব্রাউজার অফলাইন সাপোর্ট করে না।");
+  }
+});
 
 const $ = id => document.getElementById(id);
 const DISQUALIFICATION_MS = 6 * 60 * 60 * 1000; // 6 Hours Lock / Distribution Period
@@ -1023,30 +1032,30 @@ $("gate-verify-btn").addEventListener("click", async () => {
   const errEl = $("gate-msg");
   errEl.textContent = "";
 
-  const ch1Done = sessionStorage.getItem(GATE_CH1_KEY) === "1";
-  const ch2Done = sessionStorage.getItem(GATE_CH2_KEY) === "1";
-
-  if (!ch1Done || !ch2Done) {
-    errEl.textContent = "দয়া করে প্রথমে ২টি আলাদা টেলিগ্রাম চ্যানেলেই 'Join Now' বাটনে ক্লিক করে জয়েন করুন!";
-    return;
-  }
-
   const btn = $("gate-verify-btn");
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
 
   try {
-    if (appConfig.verifyApiUrl && isRealTgUser) {
-      const resp = await fetch(appConfig.verifyApiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: currentUserId })
-      });
-      const resData = await resp.json();
-      if (!resp.ok || !resData.joined) {
-        throw new Error(resData.message || "আপনি এখনো ২টি চ্যানেলে জয়েন করেননি!");
-      }
+    if (!appConfig.verifyApiUrl) {
+      throw new Error("API লিংক সেট করা হয়নি! ফায়ারবেসে verifyApiUrl ফিল্ড চেক করুন।");
     }
+    
+    if (!isRealTgUser) {
+      throw new Error("টেলিগ্রাম অ্যাপের ভেতর থেকে বটটি ওপেন করুন!");
+    }
+
+    const resp = await fetch(appConfig.verifyApiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: currentUserId })
+    });
+    const resData = await resp.json();
+    
+    if (!resp.ok || !resData.joined) {
+      throw new Error(resData.message || "আপনি এখনো ২টি চ্যানেলে জয়েন করেননি!");
+    }
+    
     unlockApp();
     showToast("স্বাগতম! ভেরিফিকেশন সম্পন্ন হয়েছে।");
   } catch (err) {
