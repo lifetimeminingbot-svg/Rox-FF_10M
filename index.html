@@ -88,6 +88,19 @@ button { cursor: pointer; border: none; background: none; }
 a { color: inherit; text-decoration: none; }
 .num-font { font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif; font-variant-numeric: tabular-nums; }
 
+/* Profile Avatar Style */
+.user-profile-badge {
+  display: flex; align-items: center; gap: 8px; background: var(--surface-2);
+  padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid var(--border);
+}
+.user-avatar-circle {
+  width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #d946ef);
+  color: white; display: grid; place-items: center; font-size: 12px; font-weight: 800;
+}
+.user-name-text {
+  font-size: 12px; font-weight: 700; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-2);
+}
+
 /* Unique Logo Animations */
 @keyframes logoFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2.5px) scale(1.04); } }
 @keyframes logoGlowPulse {
@@ -566,6 +579,10 @@ a { color: inherit; text-decoration: none; }
   </div>
 
   <div class="header-actions">
+    <div class="user-profile-badge" id="user-profile-badge" style="display: none;">
+      <div class="user-avatar-circle" id="user-avatar-initial">U</div>
+      <div class="user-name-text" id="user-name-display">User</div>
+    </div>
     <div class="live-pill" id="header-status"><span class="dot"></span><span id="header-status-text">Live</span></div>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme Switch">
       <i class="fa-solid fa-sun" id="theme-icon"></i>
@@ -862,6 +879,16 @@ if (tg) {
 
 const tgUser = tg?.initDataUnsafe?.user || null;
 
+// প্রোফাইল সেটআপ
+if (tgUser) {
+  const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim();
+  if (fullName) {
+    $("user-name-display").textContent = fullName;
+    $("user-avatar-initial").textContent = fullName.charAt(0).toUpperCase();
+  }
+  $("user-profile-badge").style.display = "flex";
+}
+
 function getOrCreateVisitorId() {
   let id = localStorage.getItem("fge_visitor_id");
   if (!id) {
@@ -942,11 +969,10 @@ $("back-home-btn").addEventListener("click", () => navigateTo("home"));
 /* ---------- MANDATORY 2 DISTINCT TELEGRAM CHANNELS FORCE JOIN ---------- */
 const GATE_CH1_KEY = `fge_gate_ch1_${currentUserId}`;
 const GATE_CH2_KEY = `fge_gate_ch2_${currentUserId}`;
-const GATE_UNLOCKED_KEY = `fge_gate_unlocked_${currentUserId}`;
 
 function updateGateUI() {
-  const ch1Done = sessionStorage.getItem(GATE_CH1_KEY) === "1" || localStorage.getItem(GATE_UNLOCKED_KEY) === "1";
-  const ch2Done = sessionStorage.getItem(GATE_CH2_KEY) === "1" || localStorage.getItem(GATE_UNLOCKED_KEY) === "1";
+  const ch1Done = sessionStorage.getItem(GATE_CH1_KEY) === "1";
+  const ch2Done = sessionStorage.getItem(GATE_CH2_KEY) === "1";
 
   $("gate-ch1-badge").textContent = ch1Done ? "ভিজিট সম্পন্ন ✓" : "জয়েন করা হয়নি";
   $("gate-ch1-badge").className = ch1Done ? "done" : "";
@@ -992,16 +1018,9 @@ async function registerBotUser() {
 }
 
 function unlockApp() {
-  localStorage.setItem(GATE_UNLOCKED_KEY, "1");
   $("force-join-gate").classList.add("hidden");
   document.body.classList.remove("app-locked");
   registerBotUser().catch(() => {});
-}
-
-if (localStorage.getItem(GATE_UNLOCKED_KEY) === "1") {
-  unlockApp();
-} else {
-  updateGateUI();
 }
 
 function openTgChannel(url, sessionKey) {
@@ -1028,23 +1047,62 @@ $("gate-ch2-btn").addEventListener("click", (e) => {
   if (!openTgChannel(url, GATE_CH2_KEY)) e.preventDefault();
 });
 
+// মূল ভেরিফিকেশন লজিক (অ্যাপ ওপেন হলেই একবার চেক হবে)
+async function checkChannelMembershipAndUnlock() {
+  if (!appConfig.verifyApiUrl || !isRealTgUser) {
+    updateGateUI();
+    return;
+  }
+  
+  const btn = $("gate-verify-btn");
+  const originalHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+
+  try {
+    const resp = await fetch(appConfig.verifyApiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: currentUserId })
+    });
+    const resData = await resp.json();
+    
+    if (resp.ok && resData.joined) {
+      unlockApp(); // চ্যানেলে আছে, তাই ঢুকতে দাও
+    } else {
+      $("force-join-gate").classList.remove("hidden");
+      document.body.classList.add("app-locked");
+      $("gate-msg").textContent = resData.message || "আপনি ২টি চ্যানেলে জয়েন করেননি!";
+      updateGateUI();
+    }
+  } catch (err) {
+    $("force-join-gate").classList.remove("hidden");
+    document.body.classList.add("app-locked");
+    $("gate-msg").textContent = "ভেরিফিকেশন ব্যর্থ হয়েছে, ইন্টারনেট চেক করুন।";
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalHtml;
+  }
+}
+
 $("gate-verify-btn").addEventListener("click", async () => {
   const errEl = $("gate-msg");
   errEl.textContent = "";
+
+  if (!appConfig.verifyApiUrl) {
+    errEl.textContent = "API লিংক সেট করা হয়নি! ফায়ারবেসে verifyApiUrl ফিল্ড চেক করুন।";
+    return;
+  }
+  if (!isRealTgUser) {
+    errEl.textContent = "টেলিগ্রাম অ্যাপের ভেতর থেকে বটটি ওপেন করুন!";
+    return;
+  }
 
   const btn = $("gate-verify-btn");
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
 
   try {
-    if (!appConfig.verifyApiUrl) {
-      throw new Error("API লিংক সেট করা হয়নি! ফায়ারবেসে verifyApiUrl ফিল্ড চেক করুন।");
-    }
-    
-    if (!isRealTgUser) {
-      throw new Error("টেলিগ্রাম অ্যাপের ভেতর থেকে বটটি ওপেন করুন!");
-    }
-
     const resp = await fetch(appConfig.verifyApiUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1053,13 +1111,13 @@ $("gate-verify-btn").addEventListener("click", async () => {
     const resData = await resp.json();
     
     if (!resp.ok || !resData.joined) {
-      throw new Error(resData.message || "আপনি এখনো ২টি চ্যানেলে জয়েন করেননি!");
+      throw new Error(resData.message || "আপনি এখনো ২টি চ্যানেলে জয়েন করেননি!");
     }
     
     unlockApp();
-    showToast("স্বাগতম! ভেরিফিকেশন সম্পন্ন হয়েছে।");
+    showToast("স্বাগতম! ভেরিফিকেশন সম্পন্ন হয়েছে।");
   } catch (err) {
-    errEl.textContent = err.message || "ভেরিফিকেশন ব্যর্থ হয়েছে, আবার চেষ্টা করুন।";
+    errEl.textContent = err.message || "ভেরিফিকেশন ব্যর্থ হয়েছে, আবার চেষ্টা করুন।";
   } finally {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-shield-check"></i> Verify &amp; Enter Bot';
@@ -1085,17 +1143,17 @@ $("copy-ref-btn").addEventListener("click", async () => {
   const link = $("ref-link-input").value;
   try {
     await navigator.clipboard.writeText(link);
-    showToast("রেফারেল লিংক কপি হয়েছে!");
+    showToast("রেফারেল লিংক কপি হয়েছে!");
   } catch {
     $("ref-link-input").select();
     document.execCommand("copy");
-    showToast("রেফারেল লিংক কপি হয়েছে!");
+    showToast("রেফারেল লিংক কপি হয়েছে!");
   }
 });
 
 $("share-ref-btn").addEventListener("click", () => {
   const link = $("ref-link-input").value;
-  const text = `🎁 ${$("brand-title").textContent} গিভঅ্যাওয়েতে জয়েন করুন এবং পুরস্কার জিতুন!`;
+  const text = `🎁 ${$("brand-title").textContent} গিভঅ্যাওয়েতে জয়েন করুন এবং পুরস্কার জিতুন!`;
   const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
   if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
   else window.open(shareUrl, "_blank", "noopener,noreferrer");
@@ -1111,9 +1169,7 @@ onSnapshot(doc(db, "app_data", "config"), snap => {
   $("ui-p2").textContent = appConfig.prize2 || 600;
   $("ui-p3").textContent = appConfig.prize3 || 400;
 
-  // Channel 1 = https://t.me/roxff_10m (or admin telegramLink1)
   const link1 = normalizeTgLink(appConfig.telegramLink1 || DEFAULT_CHANNEL_1);
-  // Channel 2 = completely independent telegramLink2 (never copies link1!)
   let rawLink2 = appConfig.telegramLink2 || DEFAULT_CHANNEL_2;
   if (!rawLink2 && appConfig.telegramLink && normalizeTgLink(appConfig.telegramLink).toLowerCase() !== link1.toLowerCase()) {
     rawLink2 = appConfig.telegramLink;
@@ -1141,6 +1197,9 @@ onSnapshot(doc(db, "app_data", "config"), snap => {
   const bannersToRender = Array.isArray(appConfig.bannerImages) ? appConfig.bannerImages.slice(0, 5) : [];
   renderAllBanners(bannersToRender);
   startCountdown(appConfig.endTime);
+
+  // অ্যাপ ওপেন হওয়ার সাথে সাথে চ্যানেল চেক করবে
+  checkChannelMembershipAndUnlock();
 });
 
 function initBannerInstance(boxId, trackId, dotsId, validBanners) {
@@ -1271,7 +1330,7 @@ function startCountdown(endTime) {
 
     isEntryWindowOpen = true;
     panel.classList.remove("tv-alert");
-    $("countdown-title").textContent = "৬ ঘণ্টার সময় শেষ — পরবর্তী এন্ট্রি প্রস্তুত";
+    $("countdown-title").textContent = "৬ ঘণ্টার সময় শেষ — পরবর্তী এন্ট্রি প্রস্তুত";
     $("header-status-text").textContent = "Ready";
     $("header-status").classList.remove("closed");
     $("status-badge").className = "status-badge";
@@ -1359,7 +1418,7 @@ $("entry-form").addEventListener("submit", async e => {
 
   const roundKey = String(appConfig.endTime || "default");
   if (localStorage.getItem("fge_entered_round") === roundKey) {
-    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>আপনি ইতিমধ্যে এই রাউন্ডে এন্ট্রি দিয়েছেন!</span>';
+    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>আপনি ইতিমধ্যে এই রাউন্ডে এন্ট্রি দিয়েছেন!</span>';
     msg.className = "alert-box error show";
     return;
   }
@@ -1372,10 +1431,10 @@ $("entry-form").addEventListener("submit", async e => {
     const autoTelegramId = isRealTgUser ? String(tgUser.id) : currentUserId;
 
     const dupUser = await getDocs(query(entriesRef, where("userId", "==", currentUserId), limit(1)));
-    if (!dupUser.empty) throw new Error("আপনি ইতিমধ্যে এন্ট্রি দিয়েছেন!");
+    if (!dupUser.empty) throw new Error("আপনি ইতিমধ্যে এন্ট্রি দিয়েছেন!");
 
     const dupUid = await getDocs(query(entriesRef, where("binanceUid", "==", binanceUid), limit(1)));
-    if (!dupUid.empty) throw new Error("এই Binance UID দিয়ে আগেই এন্ট্রি দেওয়া হয়েছে!");
+    if (!dupUid.empty) throw new Error("এই Binance UID দিয়ে আগেই এন্ট্রি দেওয়া হয়েছে!");
 
     await addDoc(entriesRef, {
       name,
