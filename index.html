@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#070210">
-<title>ROX FF_10M | Premium Giveaway</title>
+<title>Free Gift Event | Official Giveaway</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
@@ -13,8 +14,8 @@
   --bg-glow: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.28) 0%, rgba(7, 2, 16, 0) 58%),
              radial-gradient(circle at 90% 35%, rgba(192, 38, 211, 0.2) 0%, transparent 45%),
              radial-gradient(circle at 10% 70%, rgba(56, 189, 248, 0.14) 0%, transparent 45%);
-  --surface: rgba(18, 8, 38, 0.88);
-  --surface-2: rgba(28, 12, 58, 0.78);
+  --surface: rgba(18, 8, 38, 0.9);
+  --surface-2: rgba(28, 12, 58, 0.8);
   --surface-elevated: #1e0d40;
   --border: rgba(168, 85, 247, 0.34);
   --border-strong: rgba(192, 132, 252, 0.62);
@@ -35,7 +36,7 @@
   --danger-soft: rgba(244, 63, 94, 0.18);
   --shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.7), 0 0 22px rgba(139, 92, 246, 0.18);
   --neon-glow: 0 0 18px rgba(168, 85, 247, 0.4), inset 0 0 14px rgba(168, 85, 247, 0.12);
-  --nav-bg: rgba(14, 6, 30, 0.92);
+  --nav-bg: rgba(14, 6, 30, 0.94);
   --radius-xl: 24px;
   --radius-lg: 18px;
   --radius-md: 14px;
@@ -45,7 +46,7 @@
 [data-theme="light"] {
   --bg: #f3efff;
   --bg-glow: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18) 0%, transparent 60%);
-  --surface: rgba(255, 255, 255, 0.95);
+  --surface: rgba(255, 255, 255, 0.96);
   --surface-2: #f6f2ff;
   --surface-elevated: #ece4ff;
   --border: rgba(124, 58, 237, 0.18);
@@ -67,7 +68,7 @@
   --danger-soft: rgba(225, 29, 72, 0.14);
   --shadow: 0 10px 28px -8px rgba(76, 29, 149, 0.14);
   --neon-glow: 0 4px 18px rgba(124, 58, 237, 0.14);
-  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-bg: rgba(255, 255, 255, 0.95);
 }
 
 * {
@@ -89,7 +90,17 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-button, input, select { font: inherit; color: inherit; }
+body.app-locked { overflow: hidden; }
+
+body.app-locked .app-header,
+body.app-locked .app-main,
+body.app-locked .bottom-nav {
+  filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+}
+
+button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: none; background: none; }
 a { color: inherit; text-decoration: none; }
 
@@ -98,7 +109,200 @@ a { color: inherit; text-decoration: none; }
   font-variant-numeric: tabular-nums;
 }
 
-/* Top App Bar (Neon Cyber Header) */
+/* Unique Animated Logo Keyframes */
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.04); }
+}
+
+@keyframes logoGlowPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(251, 191, 36, 0.45), 0 0 26px rgba(217, 70, 239, 0.25); }
+  50% { box-shadow: 0 0 22px rgba(251, 191, 36, 0.8), 0 0 38px rgba(217, 70, 239, 0.5); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+@keyframes spinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.brand-avatar {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2e1065, #581c87, #1e1b4b);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1.5px solid rgba(251, 191, 36, 0.72);
+  animation: logoFloat 3.2s ease-in-out infinite, logoGlowPulse 2.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.brand-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmerSweep 3.4s infinite;
+  pointer-events: none;
+}
+
+.brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.hero-logo-orb {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 14px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.9), rgba(30, 10, 65, 0.95));
+  border: 2px solid rgba(251, 191, 36, 0.75);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: logoFloat 3s ease-in-out infinite, logoGlowPulse 2.4s ease-in-out infinite;
+}
+
+.hero-logo-orb::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 26px;
+  background: conic-gradient(from 0deg, transparent 0%, rgba(251, 191, 36, 0.45) 25%, transparent 50%, rgba(217, 70, 239, 0.45) 75%, transparent 100%);
+  animation: spinSlow 6s linear infinite;
+  z-index: 0;
+}
+
+.hero-logo-orb-inner {
+  position: relative;
+  z-index: 1;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #240c4e, #12052b);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.hero-logo-orb-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: shimmerSweep 3s infinite;
+}
+
+.hero-logo-orb-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Force Join Gate Overlay */
+.gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 10%, rgba(139, 92, 246, 0.28), rgba(7, 2, 16, 0.98) 65%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.gate-overlay.hidden { display: none; }
+
+.gate-box {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(18, 8, 38, 0.96);
+  border: 1.5px solid rgba(192, 132, 252, 0.55);
+  border-radius: 26px;
+  padding: 24px 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 36px rgba(139, 92, 246, 0.28);
+  text-align: center;
+}
+
+.gate-box h2 { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.gate-box p.gate-desc { font-size: 13.5px; color: #d8ccf0; line-height: 1.55; margin-bottom: 18px; }
+
+.gate-channel-card {
+  background: rgba(30, 14, 62, 0.85);
+  border: 1.5px solid rgba(168, 85, 247, 0.4);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.gate-ch-left { display: flex; align-items: center; gap: 11px; }
+
+.gate-ch-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.gate-ch-info strong { display: block; font-size: 14px; color: #fff; }
+.gate-ch-info span { display: block; font-size: 11.5px; color: #a796c7; margin-top: 2px; }
+.gate-ch-info span.done { color: #34d399; font-weight: 700; }
+
+.gate-join-link {
+  padding: 8px 14px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+
+.gate-join-link.joined {
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #34d399;
+  box-shadow: none;
+}
+
+.gate-verify-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #7c3aed, #d946ef);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(217, 70, 239, 0.45);
+}
+
+.gate-verify-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.gate-error { margin-top: 10px; font-size: 12.5px; font-weight: 600; color: #fda4af; min-height: 18px; }
+
+/* Top App Bar */
 .app-header {
   position: sticky;
   top: 0;
@@ -116,60 +320,26 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 4px 22px rgba(139, 92, 246, 0.16);
 }
 
-.header-left-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(139, 92, 246, 0.28));
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  font-size: 19px;
-  overflow: hidden;
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  box-shadow: 0 0 14px rgba(251, 191, 36, 0.3);
-  flex-shrink: 0;
-}
-
-.brand-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.brand-wrap { display: flex; align-items: center; gap: 11px; }
 
 .brand-meta h1 {
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: 0.4px;
-  text-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, #ffffff, #fde047, #e879f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.brand-meta p {
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 600;
-  margin-top: 1px;
+[data-theme="light"] .brand-meta h1 {
+  background: linear-gradient(90deg, #4c1d95, #a21caf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.brand-meta p { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
 
 .live-pill {
   display: inline-flex;
@@ -182,7 +352,6 @@ a { color: inherit; text-decoration: none; }
   background: rgba(16, 185, 129, 0.16);
   color: #34d399;
   border: 1px solid rgba(52, 211, 153, 0.45);
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
 }
 
 .live-pill .dot {
@@ -194,17 +363,8 @@ a { color: inherit; text-decoration: none; }
   animation: livePulse 1.5s infinite;
 }
 
-.live-pill.closed {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-color: rgba(244, 63, 94, 0.45);
-  box-shadow: 0 0 12px rgba(244, 63, 94, 0.22);
-}
-
-.live-pill.closed .dot {
-  background: var(--danger);
-  animation: none;
-}
+.live-pill.closed { background: var(--danger-soft); color: var(--danger); border-color: rgba(244, 63, 94, 0.45); }
+.live-pill.closed .dot { background: var(--danger); animation: none; }
 
 @keyframes livePulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -221,54 +381,44 @@ a { color: inherit; text-decoration: none; }
   place-items: center;
   color: var(--text);
   font-size: 15px;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.22);
-  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.15s ease;
 }
 
 .icon-btn:active { transform: scale(0.92); }
-.icon-btn:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
-}
 
 /* Main Container */
-.app-main {
-  max-width: 540px;
-  margin: 0 auto;
-  padding: 14px 14px 26px;
-}
+.app-main { max-width: 540px; margin: 0 auto; padding: 14px 14px 26px; }
 
 .page { display: none; }
 .page.active {
   display: block;
-  animation: pageIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes pageIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.page-top {
-  display: flex;
+.page-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.page-top-left h2 { font-size: 20px; font-weight: 800; line-height: 1.25; }
+.page-top-left p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+.back-chip-btn {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-2);
+  margin-bottom: 14px;
 }
 
-.page-top-left h2 {
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.page-top-left p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-/* Neon Banner Carousel */
+/* Banner Carousel */
 .banner-card {
   position: relative;
   width: 100%;
@@ -288,18 +438,8 @@ a { color: inherit; text-decoration: none; }
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.banner-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  height: 100%;
-}
-
-.banner-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.banner-slide { flex: 0 0 100%; width: 100%; height: 100%; }
+.banner-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .banner-dots {
   position: absolute;
@@ -323,13 +463,9 @@ a { color: inherit; text-decoration: none; }
   transition: width 0.25s ease, background 0.25s ease;
 }
 
-.banner-dot.active {
-  width: 22px;
-  background: #d946ef;
-  box-shadow: 0 0 8px #d946ef;
-}
+.banner-dot.active { width: 22px; background: #d946ef; box-shadow: 0 0 8px #d946ef; }
 
-/* Dashboard Hero: Prize Wing + 3D Podiums + Countdown */
+/* Dashboard Hero */
 .dashboard-hero {
   position: relative;
   background: linear-gradient(180deg, rgba(25, 10, 56, 0.92) 0%, rgba(13, 5, 30, 0.95) 100%);
@@ -341,30 +477,9 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
 }
 
-[data-theme="light"] .dashboard-hero {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f0ff 100%);
-}
+[data-theme="light"] .dashboard-hero { background: linear-gradient(180deg, #ffffff 0%, #f5f0ff 100%); }
 
-.dashboard-hero::before {
-  content: "";
-  position: absolute;
-  top: -60px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 240px;
-  height: 120px;
-  background: radial-gradient(circle, rgba(217, 70, 239, 0.35), transparent 70%);
-  pointer-events: none;
-}
-
-.hero-top-row {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
+.hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 
 .status-badge {
   display: inline-flex;
@@ -379,21 +494,10 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid rgba(52, 211, 153, 0.35);
 }
 
-.status-badge.closed {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-color: rgba(244, 63, 94, 0.35);
-}
+.status-badge.closed { background: var(--danger-soft); color: var(--danger); border-color: rgba(244, 63, 94, 0.35); }
+.pool-tag { font-size: 11.5px; font-weight: 600; color: var(--muted); }
 
-.pool-tag {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-/* Total Prize Pool Wing Banner (Matching Screenshot) */
 .prize-wing-card {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -406,9 +510,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 0 24px rgba(168, 85, 247, 0.35), inset 0 0 18px rgba(192, 132, 252, 0.14);
 }
 
-[data-theme="light"] .prize-wing-card {
-  background: linear-gradient(135deg, #f3e8ff, #ffffff, #fae8ff);
-}
+[data-theme="light"] .prize-wing-card { background: linear-gradient(135deg, #f3e8ff, #ffffff, #fae8ff); }
 
 .trophy-glow {
   width: 66px;
@@ -417,19 +519,10 @@ a { color: inherit; text-decoration: none; }
   place-items: center;
   flex-shrink: 0;
   filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.6));
+  animation: logoFloat 3.4s ease-in-out infinite;
 }
 
-.prize-center {
-  text-align: left;
-}
-
-.prize-caption {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-2);
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-}
+.prize-caption { font-size: 12.5px; font-weight: 700; color: var(--text-2); letter-spacing: 0.6px; text-transform: uppercase; }
 
 .prize-amount-main {
   font-size: 40px;
@@ -439,17 +532,9 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #d97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 10px rgba(245, 158, 11, 0.45));
 }
 
-/* 3D Neon Pedestals for 1st, 2nd, 3rd */
-.rank-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 18px;
-  padding-top: 10px;
-}
+.rank-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; padding-top: 10px; }
 
 .rank-box {
   position: relative;
@@ -458,27 +543,12 @@ a { color: inherit; text-decoration: none; }
   padding: 20px 6px 12px;
   text-align: center;
   border: 1.5px solid rgba(168, 85, 247, 0.45);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
 }
 
-[data-theme="light"] .rank-box {
-  background: linear-gradient(180deg, #ffffff 0%, #f3e8ff 100%);
-}
-
-.rank-box.r-gold {
-  border-color: rgba(251, 191, 36, 0.68);
-  box-shadow: 0 10px 22px -6px rgba(251, 191, 36, 0.42), inset 0 -6px 14px rgba(251, 191, 36, 0.16);
-}
-
-.rank-box.r-silver {
-  border-color: rgba(226, 232, 240, 0.58);
-  box-shadow: 0 10px 22px -6px rgba(192, 132, 252, 0.4), inset 0 -6px 14px rgba(192, 132, 252, 0.18);
-}
-
-.rank-box.r-bronze {
-  border-color: rgba(56, 189, 248, 0.58);
-  box-shadow: 0 10px 22px -6px rgba(56, 189, 248, 0.38), inset 0 -6px 14px rgba(56, 189, 248, 0.16);
-}
+[data-theme="light"] .rank-box { background: linear-gradient(180deg, #ffffff 0%, #f3e8ff 100%); }
+.rank-box.r-gold { border-color: rgba(251, 191, 36, 0.68); }
+.rank-box.r-silver { border-color: rgba(226, 232, 240, 0.58); }
+.rank-box.r-bronze { border-color: rgba(56, 189, 248, 0.58); }
 
 .rank-box .medal {
   position: absolute;
@@ -492,41 +562,22 @@ a { color: inherit; text-decoration: none; }
   font-size: 20px;
 }
 
-.rank-box.r-gold .medal { color: #fbbf24; filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.85)); }
-.rank-box.r-silver .medal { color: #e2e8f0; filter: drop-shadow(0 0 8px rgba(226, 232, 240, 0.75)); }
-.rank-box.r-bronze .medal { color: #fb923c; filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.75)); }
+.rank-box.r-gold .medal { color: #fbbf24; }
+.rank-box.r-silver .medal { color: #e2e8f0; }
+.rank-box.r-bronze .medal { color: #fb923c; }
+.rank-box .r-label { font-size: 12px; color: var(--text-2); font-weight: 700; }
+.rank-box .r-val { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 2px; }
 
-.rank-box .r-label {
-  font-size: 12px;
-  color: var(--text-2);
-  font-weight: 700;
-}
-
-.rank-box .r-val {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--text);
-  margin-top: 2px;
-}
-
-/* Neon Countdown Panel */
+/* Countdown */
 .countdown-panel {
   background: linear-gradient(180deg, rgba(24, 9, 52, 0.85), rgba(13, 5, 30, 0.92));
   border: 1.5px solid var(--border-strong);
   border-radius: 20px;
   padding: 14px 12px;
-  box-shadow: inset 0 0 16px rgba(168, 85, 247, 0.18);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-[data-theme="light"] .countdown-panel {
-  background: #f5f0ff;
-}
-
-.countdown-panel.tv-alert {
-  border-color: var(--danger);
-  box-shadow: 0 0 18px rgba(244, 63, 94, 0.35), inset 0 0 14px rgba(244, 63, 94, 0.16);
-}
+[data-theme="light"] .countdown-panel { background: #f5f0ff; }
+.countdown-panel.tv-alert { border-color: var(--danger); }
 
 .countdown-label {
   display: flex;
@@ -548,21 +599,14 @@ a { color: inherit; text-decoration: none; }
   animation: tvBlink 1s infinite;
 }
 
-.countdown-panel.tv-alert .tv-beacon {
-  background: var(--danger);
-  box-shadow: 0 0 10px var(--danger);
-}
+.countdown-panel.tv-alert .tv-beacon { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
 
 @keyframes tvBlink {
   0%, 100% { opacity: 1; transform: scale(1.15); }
   50% { opacity: 0.35; transform: scale(0.8); }
 }
 
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 
 .cd-cell {
   background: rgba(15, 6, 36, 0.9);
@@ -570,104 +614,42 @@ a { color: inherit; text-decoration: none; }
   border-radius: var(--radius-md);
   padding: 11px 4px;
   text-align: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(139, 92, 246, 0.15);
 }
 
-[data-theme="light"] .cd-cell {
-  background: #ffffff;
-}
+[data-theme="light"] .cd-cell { background: #ffffff; }
+.cd-cell strong { display: block; font-size: 24px; font-weight: 800; line-height: 1.1; color: #ffffff; }
+[data-theme="light"] .cd-cell strong { color: var(--primary); }
+.countdown-panel.tv-alert .cd-cell strong { color: var(--danger); }
+.cd-cell span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 4px; }
 
-.cd-cell strong {
-  display: block;
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #ffffff;
-  text-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
-}
-
-[data-theme="light"] .cd-cell strong {
-  color: var(--primary);
-  text-shadow: none;
-}
-
-.countdown-panel.tv-alert .cd-cell strong {
-  color: var(--danger);
-  text-shadow: 0 0 12px rgba(244, 63, 94, 0.55);
-}
-
-.cd-cell span {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 700;
-  margin-top: 4px;
-  letter-spacing: 0.3px;
-}
-
-.tick-anim {
-  animation: tvTickPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes tvTickPop {
-  0% { transform: scale(1.16) translateY(-2px); filter: brightness(1.3); }
-  100% { transform: scale(1) translateY(0); filter: brightness(1); }
-}
-
-/* 4-Tile Quick Actions (Matching Screenshot) */
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
-  margin-bottom: 16px;
-}
+/* Quick Grid */
+.quick-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
 
 .quick-tile {
   background: linear-gradient(180deg, rgba(24, 10, 50, 0.92), rgba(14, 5, 32, 0.96));
   border: 1.5px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 12px 5px;
+  padding: 13px 10px;
   text-align: center;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 10px;
   box-shadow: var(--shadow);
-  transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.16s ease;
 }
 
-[data-theme="light"] .quick-tile {
-  background: #ffffff;
-}
+[data-theme="light"] .quick-tile { background: #ffffff; }
+.quick-tile:active { transform: scale(0.96); }
+.quick-tile.tile-ref { border-color: rgba(217, 70, 239, 0.55); }
+.quick-tile.tile-win { border-color: rgba(251, 191, 36, 0.55); }
 
-.quick-tile:active { transform: scale(0.95); }
-.quick-tile.tile-tg { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 14px rgba(56, 189, 248, 0.18); }
-.quick-tile.tile-yt { border-color: rgba(244, 63, 94, 0.55); box-shadow: 0 0 14px rgba(244, 63, 94, 0.18); }
-.quick-tile.tile-win { border-color: rgba(251, 191, 36, 0.55); box-shadow: 0 0 14px rgba(251, 191, 36, 0.18); }
-.quick-tile.tile-rule { border-color: rgba(96, 165, 250, 0.55); box-shadow: 0 0 14px rgba(96, 165, 250, 0.18); }
+.quick-icon { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 17px; }
+.quick-icon.q-ref { background: rgba(217, 70, 239, 0.18); color: #e879f9; }
+.quick-icon.q-win { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+.quick-tile strong { font-size: 13px; font-weight: 700; }
 
-.quick-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 19px;
-}
-
-.quick-icon.q-tg { background: rgba(56, 189, 248, 0.16); color: #38bdf8; filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6)); }
-.quick-icon.q-yt { background: rgba(239, 68, 68, 0.18); color: #ef4444; filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.6)); }
-.quick-icon.q-win { background: rgba(251, 191, 36, 0.18); color: #fbbf24; filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.6)); }
-.quick-icon.q-rule { background: rgba(96, 165, 250, 0.18); color: #60a5fa; filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.6)); }
-
-.quick-tile strong {
-  font-size: 11.2px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-/* Standard Neon Glass Card */
+/* Card */
 .card {
   background: var(--surface);
   border: 1.5px solid var(--border);
@@ -686,224 +668,47 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid var(--border);
 }
 
-.card-header h3 {
-  font-size: 16.5px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.card-header h3 { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.card-header .sub-link { font-size: 12.5px; font-weight: 700; color: var(--gold); display: inline-flex; align-items: center; gap: 4px; }
 
-.card-header .sub-link {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--gold);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
+/* Join Giveaway CTA Box */
+.giveaway-join-cta { text-align: center; padding: 6px 4px; }
+.giveaway-join-cta h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.giveaway-join-cta p { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
 
-/* Giveaway Entry Banner Header (Matching Screenshot Gift + Ticket Pill) */
-.entry-banner-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.gift-box-icon {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  filter: drop-shadow(0 0 12px rgba(217, 70, 239, 0.55));
-}
-
-.entry-pill-bar {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 14px;
-  border-radius: 18px;
-  background: linear-gradient(90deg, rgba(88, 28, 135, 0.8), rgba(126, 34, 206, 0.52));
-  border: 1.5px solid rgba(192, 132, 252, 0.6);
-  box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
-  text-align: left;
-}
-
-[data-theme="light"] .entry-pill-bar {
-  background: linear-gradient(90deg, #ede9fe, #fae8ff);
-}
-
-.entry-pill-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ticket-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: rgba(251, 191, 36, 0.18);
-  color: var(--gold);
-  display: grid;
-  place-items: center;
+.join-giveaway-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #1a0b38;
   font-size: 16px;
-  flex-shrink: 0;
-}
-
-.entry-pill-text strong {
-  display: block;
-  font-size: 15px;
   font-weight: 800;
-  line-height: 1.15;
-}
-
-.entry-pill-text span {
-  display: block;
-  font-size: 11px;
-  color: var(--text-2);
-  margin-top: 2px;
-}
-
-.entry-pill-arrow {
-  color: var(--text);
-  font-size: 15px;
-  opacity: 0.9;
-}
-
-/* Join Cards */
-.join-card {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 15px;
-  margin-bottom: 12px;
-  box-shadow: var(--shadow), var(--neon-glow);
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.join-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.join-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.join-avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
-  flex-shrink: 0;
-}
-
-.join-avatar.tg { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
-.join-avatar.yt { background: rgba(239, 68, 68, 0.18); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4); }
-
-.join-info h4 {
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.join-info p {
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-top: 3px;
-  line-height: 1.45;
-}
-
-.status-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.status-chip.not-joined {
-  background: var(--surface-2);
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-
-.status-chip.pending {
-  background: var(--gold-soft);
-  color: var(--gold);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-}
-
-.status-chip.joined {
-  background: var(--success-soft);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.35);
-}
-
-.join-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.join-btn {
-  flex: 1;
-  padding: 11px 14px;
-  border-radius: var(--radius-md);
-  font-size: 13.5px;
-  font-weight: 700;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  background: linear-gradient(135deg, #7c3aed, #0ea5e9);
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+  gap: 9px;
+  box-shadow: 0 8px 26px rgba(251, 191, 36, 0.45);
   transition: transform 0.15s ease;
 }
 
-.join-btn.yt-btn {
-  background: linear-gradient(135deg, #ef4444, #be123c);
-  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.38);
+.join-giveaway-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmerSweep 2.6s infinite;
 }
 
-.join-btn:active { transform: scale(0.97); }
-
-.join-btn.secondary {
-  flex: 0 0 auto;
-  background: var(--surface-2);
-  color: var(--text-2);
-  border: 1px solid var(--border);
-  box-shadow: none;
-}
+.join-giveaway-btn:active { transform: scale(0.97); }
+.join-giveaway-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 /* Form Elements */
 .field-group { margin-bottom: 14px; }
-
-.field-group label {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-2);
-  margin-bottom: 6px;
-}
+.field-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
 
 .input-box {
   width: 100%;
@@ -917,75 +722,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .input-box::placeholder { color: var(--muted); }
-.input-box:focus {
-  border-color: var(--primary-2);
-  box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.22);
-}
+.input-box:focus { border-color: var(--primary-2); box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.22); }
 
-/* Payment Selector */
-.pay-selector {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-}
-
-.pay-option {
-  position: relative;
-  background: var(--surface-2);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 12px 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-}
-
-.pay-option:active { transform: scale(0.97); }
-.pay-option.selected {
-  border-color: var(--primary-2);
-  background: rgba(168, 85, 247, 0.24);
-  box-shadow: 0 0 16px rgba(217, 70, 239, 0.35);
-}
-
-.pay-tick {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  color: #fff;
-  font-size: 9px;
-  display: none;
-  place-items: center;
-}
-
-.pay-option.selected .pay-tick { display: grid; }
-
-.pay-logo-frame {
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.pay-logo-frame.bkash { background: #ffffff; padding: 5px; border: 1px solid rgba(226, 19, 110, 0.28); }
-.pay-logo-frame.nagad { background: #ffffff; padding: 5px; border: 1px solid rgba(237, 28, 36, 0.28); }
-.pay-logo-frame.binance { background: #181a20; padding: 9px; border: 1px solid rgba(240, 185, 11, 0.45); }
-.pay-logo-frame img, .pay-logo-frame svg { width: 100%; height: 100%; object-fit: contain; display: block; }
-
-.pay-option span {
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-/* Primary Button */
 .primary-btn {
   position: relative;
   overflow: hidden;
@@ -1004,17 +742,13 @@ a { color: inherit; text-decoration: none; }
   transition: transform 0.15s ease, opacity 0.2s ease;
 }
 
-.primary-btn.submitting::before {
+.primary-btn::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-  animation: submitSweep 1.1s linear infinite;
-}
-
-@keyframes submitSweep {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmerSweep 2.8s infinite;
 }
 
 .primary-btn:active { transform: scale(0.98); }
@@ -1036,7 +770,6 @@ a { color: inherit; text-decoration: none; }
 
 [data-theme="light"] .notice-strip { color: var(--danger); }
 
-/* Alert Box */
 .alert-box {
   display: none;
   padding: 12px 14px;
@@ -1049,21 +782,64 @@ a { color: inherit; text-decoration: none; }
 }
 
 .alert-box.show { display: flex; }
-.alert-box.success {
-  background: var(--success-soft);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.35);
-}
-.alert-box.error {
-  background: var(--danger-soft);
-  color: #fda4af;
-  border: 1px solid rgba(244, 63, 94, 0.35);
-}
-
+.alert-box.success { background: var(--success-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+.alert-box.error { background: var(--danger-soft); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
 [data-theme="light"] .alert-box.success { color: var(--success); }
 [data-theme="light"] .alert-box.error { color: var(--danger); }
 
-/* Recent Activity List */
+/* Referral Page */
+.ref-hero {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.6), rgba(15, 6, 36, 0.92));
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 22px 16px;
+  margin-bottom: 16px;
+}
+
+.ref-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.ref-big-num { font-size: 44px; font-weight: 800; color: #fff; line-height: 1.1; }
+.ref-link-row { display: flex; gap: 8px; margin-top: 10px; }
+
+.ref-copy-btn {
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #7c3aed, #d946ef);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ref-share-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Activity & Winners */
 .activity-item {
   display: flex;
   align-items: center;
@@ -1077,12 +853,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .activity-item:last-child { margin-bottom: 0; }
-
-.activity-left {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
+.activity-left { display: flex; align-items: center; gap: 11px; }
 
 .activity-badge {
   width: 38px;
@@ -1102,7 +873,6 @@ a { color: inherit; text-decoration: none; }
 .activity-sub { font-size: 12px; color: var(--gold); font-weight: 600; margin-top: 1px; }
 .activity-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 
-/* Winners List */
 .winner-card {
   background: var(--surface);
   border: 1.5px solid var(--border);
@@ -1115,11 +885,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: var(--shadow), var(--neon-glow);
 }
 
-.winner-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.winner-left { display: flex; align-items: center; gap: 12px; }
 
 .winner-rank {
   width: 42px;
@@ -1135,59 +901,10 @@ a { color: inherit; text-decoration: none; }
   flex-shrink: 0;
 }
 
-.winner-name {
-  font-size: 15px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
+.winner-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
 .winner-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .winner-prize { font-size: 16px; font-weight: 800; color: #34d399; }
 
-/* Rules List */
-.rule-item {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 15px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-  box-shadow: var(--shadow), var(--neon-glow);
-}
-
-.rule-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: var(--primary-soft);
-  border: 1px solid var(--border);
-  color: #c084fc;
-  font-weight: 800;
-  font-size: 13px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.rule-item.danger {
-  border-color: rgba(244, 63, 94, 0.45);
-  background: var(--danger-soft);
-}
-
-.rule-item.danger .rule-badge {
-  background: rgba(244, 63, 94, 0.22);
-  border-color: rgba(244, 63, 94, 0.45);
-  color: var(--danger);
-}
-
-.rule-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
-.rule-content p { font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
-
-/* Empty State */
 .empty-box {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -1197,16 +914,10 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted);
 }
 
-.empty-box i {
-  font-size: 28px;
-  margin-bottom: 10px;
-  color: #c084fc;
-  display: block;
-}
-
+.empty-box i { font-size: 28px; margin-bottom: 10px; color: #c084fc; display: block; }
 .empty-box p { font-size: 14px; font-weight: 600; }
 
-/* Neon Pill Bottom Navigation (Matching Screenshot) */
+/* Bottom Navigation */
 .bottom-nav {
   position: fixed;
   bottom: 10px;
@@ -1216,7 +927,7 @@ a { color: inherit; text-decoration: none; }
   max-width: 516px;
   z-index: 45;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   padding: 6px;
   border-radius: 999px;
@@ -1238,7 +949,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted);
   font-size: 11px;
   font-weight: 700;
-  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .nav-btn i { font-size: 17px; }
@@ -1248,19 +959,19 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
 }
 
-/* Toast Notification */
+/* Toast */
 .toast {
   position: fixed;
   top: 72px;
   left: 50%;
   transform: translate(-50%, -14px);
-  z-index: 70;
+  z-index: 10000;
   max-width: 90%;
   padding: 10px 16px;
   border-radius: 999px;
   background: var(--surface-elevated);
   border: 1.5px solid var(--border-strong);
-  box-shadow: var(--shadow), 0 0 18px rgba(168, 85, 247, 0.4);
+  box-shadow: var(--shadow);
   font-size: 13px;
   font-weight: 600;
   opacity: 0;
@@ -1271,34 +982,185 @@ a { color: inherit; text-decoration: none; }
   gap: 8px;
 }
 
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Success Overlay */
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 2, 14, 0.92);
+  backdrop-filter: blur(12px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.success-overlay.show { display: flex; }
+
+.success-card {
+  background: var(--surface-elevated);
+  border: 2px solid rgba(251, 191, 36, 0.6);
+  border-radius: 28px;
+  padding: 36px 28px 30px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(251, 191, 36, 0.4);
+  animation: cardPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardPop {
+  0% { transform: scale(0.7) translateY(30px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.success-icon {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  color: #1a0b38;
+}
+
+.success-card h2 { font-size: 23px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; }
+.success-card p { font-size: 14px; color: var(--text-2); line-height: 1.55; }
+
+.success-uid {
+  display: inline-block;
+  background: var(--gold-soft);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 10px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 12px 0 18px;
+}
+
+.success-close {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #1a0b38;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
 }
 </style>
 </head>
-<body>
+<body class="app-locked">
 
 <div class="toast" id="toast-box"><i class="fa-solid fa-circle-info"></i><span id="toast-text"></span></div>
 
+<!-- MANDATORY 2-CHANNEL FORCE JOIN GATE -->
+<div class="gate-overlay" id="force-join-gate">
+  <div class="gate-box">
+    <div class="hero-logo-orb">
+      <div class="hero-logo-orb-inner" id="gate-logo-slot">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fgeGift1" x1="10" y1="12" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FDE047"/>
+              <stop offset="0.55" stop-color="#F59E0B"/>
+              <stop offset="1" stop-color="#D946EF"/>
+            </linearGradient>
+          </defs>
+          <rect x="14" y="28" width="36" height="24" rx="5" fill="url(#fgeGift1)"/>
+          <rect x="10" y="20" width="44" height="9" rx="4" fill="#FBBF24"/>
+          <rect x="29" y="20" width="6" height="32" fill="#FFFBEB"/>
+          <path d="M32 20C27 11 17 11 19 17C20 20 27 20 32 20Z" fill="#FEF08A"/>
+          <path d="M32 20C37 11 47 11 45 17C44 20 37 20 32 20Z" fill="#FEF08A"/>
+        </svg>
+      </div>
+    </div>
+    <h2>প্রথমে চ্যানেলে জয়েন করুন</h2>
+    <p class="gate-desc"><strong>Free Gift Event</strong> বটের ভিতরে প্রবেশ করতে হলে নিচের ২টি অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন হতে হবে।</p>
+
+    <div class="gate-channel-card">
+      <div class="gate-ch-left">
+        <div class="gate-ch-icon"><i class="fa-brands fa-telegram"></i></div>
+        <div class="gate-ch-info">
+          <strong>Telegram Channel 1</strong>
+          <span id="gate-ch1-badge">জয়েন করা হয়নি</span>
+        </div>
+      </div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="gate-join-link" id="gate-ch1-btn">Join Now</a>
+    </div>
+
+    <div class="gate-channel-card">
+      <div class="gate-ch-left">
+        <div class="gate-ch-icon"><i class="fa-brands fa-telegram"></i></div>
+        <div class="gate-ch-info">
+          <strong>Telegram Channel 2</strong>
+          <span id="gate-ch2-badge">জয়েন করা হয়নি</span>
+        </div>
+      </div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="gate-join-link" id="gate-ch2-btn">Join Now</a>
+    </div>
+
+    <button type="button" class="gate-verify-btn" id="gate-verify-btn">
+      <i class="fa-solid fa-shield-check"></i> Verify &amp; Enter Bot
+    </button>
+    <div class="gate-error" id="gate-msg"></div>
+  </div>
+</div>
+
+<!-- Success Overlay -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-card">
+    <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+    <h2>🎉 Entry Successful!</h2>
+    <p id="success-msg">আপনার এন্ট্রি সফলভাবে জমা হয়েছে।</p>
+    <div class="success-uid" id="success-uid-display"></div>
+    <button class="success-close" id="success-close-btn">Continue</button>
+  </div>
+</div>
+
 <!-- Top App Bar -->
 <header class="app-header">
-  <div class="header-left-group">
-    <button class="icon-btn" type="button" data-goto="rules" aria-label="Menu Rules">
-      <i class="fa-solid fa-bars"></i>
-    </button>
-    <div class="live-pill" id="header-status"><span class="dot"></span><span id="header-status-text">Live</span></div>
-  </div>
-
   <div class="brand-wrap">
-    <div class="brand-avatar" id="brand-logo"><i class="fa-solid fa-crown"></i></div>
+    <div class="brand-avatar" id="brand-logo">
+      <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="hdrLogoGrad" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FEF08A"/>
+            <stop offset="0.5" stop-color="#F59E0B"/>
+            <stop offset="1" stop-color="#E879F9"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="28" width="36" height="25" rx="5" fill="url(#hdrLogoGrad)"/>
+        <rect x="10" y="20" width="44" height="9" rx="3.5" fill="#FDE047"/>
+        <rect x="29" y="20" width="6" height="33" fill="#FFFBEB"/>
+        <path d="M32 20C27 11 17 11 19 17C20 20 27 20 32 20Z" fill="#FEF08A"/>
+        <path d="M32 20C37 11 47 11 45 17C44 20 37 20 32 20Z" fill="#FEF08A"/>
+      </svg>
+    </div>
     <div class="brand-meta">
-      <h1 id="brand-title">ROX FF_10M</h1>
-      <p id="brand-sub">Premium Giveaway</p>
+      <h1 id="brand-title">Free Gift Event</h1>
+      <p id="brand-sub">Official Giveaway Hub</p>
     </div>
   </div>
 
   <div class="header-actions">
+    <div class="live-pill" id="header-status"><span class="dot"></span><span id="header-status-text">Live</span></div>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Theme Switch">
       <i class="fa-solid fa-sun" id="theme-icon"></i>
     </button>
@@ -1306,22 +1168,19 @@ a { color: inherit; text-decoration: none; }
 </header>
 
 <main class="app-main">
-  <!-- PAGE 1: HOME / DASHBOARD -->
+  <!-- PAGE 1: HOME -->
   <section class="page active" id="page-home">
-    <!-- Banner Slider -->
     <div class="banner-card" id="banner-box">
       <div class="banner-track" id="banner-track"></div>
       <div class="banner-dots" id="banner-dots"></div>
     </div>
 
-    <!-- Prize Pool, 3D Pedestals & Countdown Dashboard -->
     <div class="dashboard-hero">
       <div class="hero-top-row">
         <div class="status-badge" id="status-badge"><i class="fa-solid fa-circle-check"></i><span>GIVEAWAY ACTIVE</span></div>
         <span class="pool-tag">মোট পুরস্কার পুল</span>
       </div>
 
-      <!-- Winged Trophy + Total Prize Pool -->
       <div class="prize-wing-card">
         <div class="trophy-glow">
           <svg width="62" height="62" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1340,32 +1199,30 @@ a { color: inherit; text-decoration: none; }
             <path d="M32 19L34.2 23.4L39 24.1L35.5 27.5L36.3 32.3L32 30L27.7 32.3L28.5 27.5L25 24.1L29.8 23.4L32 19Z" fill="#FFFBEB"/>
           </svg>
         </div>
-        <div class="prize-center">
+        <div>
           <div class="prize-caption">Total Prize Pool</div>
-          <div class="prize-amount-main num-font">৳<span id="ui-total-prize">2000</span></div>
+          <div class="prize-amount-main num-font">$<span id="ui-total-prize">2000</span></div>
         </div>
       </div>
 
-      <!-- 3D Neon Pedestals -->
       <div class="rank-strip">
         <div class="rank-box r-gold">
           <div class="medal"><i class="fa-solid fa-crown"></i></div>
           <div class="r-label">1st</div>
-          <div class="r-val num-font">৳<span id="ui-p1">1000</span></div>
+          <div class="r-val num-font">$<span id="ui-p1">1000</span></div>
         </div>
         <div class="rank-box r-silver">
           <div class="medal"><i class="fa-solid fa-crown"></i></div>
           <div class="r-label">2nd</div>
-          <div class="r-val num-font">৳<span id="ui-p2">600</span></div>
+          <div class="r-val num-font">$<span id="ui-p2">600</span></div>
         </div>
         <div class="rank-box r-bronze">
           <div class="medal"><i class="fa-solid fa-crown"></i></div>
           <div class="r-label">3rd</div>
-          <div class="r-val num-font">৳<span id="ui-p3">400</span></div>
+          <div class="r-val num-font">$<span id="ui-p3">400</span></div>
         </div>
       </div>
 
-      <!-- Neon Countdown -->
       <div class="countdown-panel" id="countdown-panel">
         <div class="countdown-label" id="countdown-label">
           <span class="tv-beacon"></span>
@@ -1381,127 +1238,26 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
 
-    <!-- 4 Quick Action Neon Tiles -->
-    <div class="quick-grid">
-      <button class="quick-tile tile-tg" type="button" data-goto="join">
-        <div class="quick-icon q-tg"><i class="fa-brands fa-telegram"></i></div>
-        <strong>Join Telegram</strong>
-      </button>
-      <button class="quick-tile tile-yt" type="button" data-goto="join">
-        <div class="quick-icon q-yt"><i class="fa-brands fa-youtube"></i></div>
-        <strong>Subscribe YouTube</strong>
+    <div class="quick-grid-2">
+      <button class="quick-tile tile-ref" type="button" data-goto="refer">
+        <div class="quick-icon q-ref"><i class="fa-solid fa-user-plus"></i></div>
+        <strong>Refer Friends</strong>
       </button>
       <button class="quick-tile tile-win" type="button" data-goto="winners">
         <div class="quick-icon q-win"><i class="fa-solid fa-trophy"></i></div>
-        <strong>Winners</strong>
-      </button>
-      <button class="quick-tile tile-rule" type="button" data-goto="rules">
-        <div class="quick-icon q-rule"><i class="fa-solid fa-shield-halved"></i></div>
-        <strong>Rules</strong>
+        <strong>Winners List</strong>
       </button>
     </div>
 
-    <!-- Entry Form Card (With Gift + Ticket Pill Header) -->
+    <!-- Giveaway Join CTA Card -->
     <div class="card">
-      <div class="entry-banner-row">
-        <div class="gift-box-icon" aria-hidden="true">
-          <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="giftBox" x1="12" y1="22" x2="52" y2="56" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#C026D3"/>
-                <stop offset="1" stop-color="#6D28D9"/>
-              </linearGradient>
-              <linearGradient id="giftRibbon" x1="18" y1="8" x2="46" y2="56" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FDE047"/>
-                <stop offset="1" stop-color="#F59E0B"/>
-              </linearGradient>
-            </defs>
-            <rect x="13" y="27" width="38" height="27" rx="5" fill="url(#giftBox)"/>
-            <rect x="10" y="20" width="44" height="10" rx="3.5" fill="#A855F7" stroke="#E9D5FF" stroke-width="1.2"/>
-            <rect x="28.5" y="20" width="7" height="34" fill="url(#giftRibbon)"/>
-            <path d="M32 20C27 12 18 11 19 17C19.6 20.5 26 20.5 32 20Z" fill="url(#giftRibbon)"/>
-            <path d="M32 20C37 12 46 11 45 17C44.4 20.5 38 20.5 32 20Z" fill="url(#giftRibbon)"/>
-          </svg>
-        </div>
-
-        <button type="button" class="entry-pill-bar" onclick="document.getElementById('inp-name').focus()">
-          <div class="entry-pill-left">
-            <div class="ticket-badge"><i class="fa-solid fa-ticket"></i></div>
-            <div class="entry-pill-text">
-              <strong>Giveaway Entry</strong>
-              <span>Fill the form and join the giveaway</span>
-            </div>
-          </div>
-          <i class="fa-solid fa-arrow-right entry-pill-arrow"></i>
+      <div class="giveaway-join-cta">
+        <h3><i class="fa-solid fa-gift" style="color:var(--gold)"></i> Free Gift Event Participation</h3>
+        <p>গিভঅ্যাওয়েতে অংশগ্রহণ করতে নিচের <strong>Join Giveaway</strong> বাটনে চাপ দিন। নতুন ট্যাবে আপনার নাম ও Binance UID দিয়ে অংশগ্রহণ করতে পারবেন।</p>
+        <button type="button" class="join-giveaway-btn" id="join-giveaway-btn">
+          <i class="fa-solid fa-ticket"></i> Join Giveaway
         </button>
       </div>
-
-      <div id="form-msg" class="alert-box"></div>
-
-      <form id="entry-form">
-        <div class="field-group">
-          <label for="inp-name">Your Name</label>
-          <input class="input-box" id="inp-name" type="text" maxlength="50" placeholder="Enter your full name" required>
-        </div>
-
-        <div class="field-group">
-          <label for="inp-yt">YouTube Name / Channel Link</label>
-          <input class="input-box" id="inp-yt" type="text" maxlength="150" placeholder="Enter your YouTube channel name" required>
-        </div>
-
-        <div class="field-group">
-          <label>Select Payment Method</label>
-          <div class="pay-selector" id="payment-grid">
-            <button type="button" class="pay-option" data-method="bKash">
-              <div class="pay-tick"><i class="fa-solid fa-check"></i></div>
-              <div class="pay-logo-frame bkash">
-                <img
-                  src="https://images.seeklogo.com/logo-png/38/1/bkash-logo-png_seeklogo-382709.png"
-                  alt="bKash"
-                  onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://www.logo.wine/a/logo/BKash/BKash-Logo.wine.svg';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
-                <svg style="display:none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="20,7 36,25 22,32" fill="#E2136E"/><polygon points="22,32 36,25 41,35 24,42" fill="#D11265"/><polygon points="6,37 22,32 24,42" fill="#9E0B4A"/><polygon points="24,42 16,56 34,44" fill="#E2136E"/><polygon points="36,25 48,19 45,29 41,35" fill="#E2136E"/><polygon points="48,19 59,23 45,28" fill="#C00F5D"/></svg>
-              </div>
-              <span>bKash</span>
-            </button>
-
-            <button type="button" class="pay-option" data-method="Nagad">
-              <div class="pay-tick"><i class="fa-solid fa-check"></i></div>
-              <div class="pay-logo-frame nagad">
-                <img
-                  src="https://images.seeklogo.com/logo-png/35/1/nagad-logo-png_seeklogo-355240.png"
-                  alt="Nagad"
-                  onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png';}else{this.style.display='none';this.nextElementSibling.style.display='block';}">
-                <svg style="display:none" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="26" fill="#F25C22"/><circle cx="32" cy="32" r="14" fill="#FFF"/><circle cx="32" cy="32" r="7" fill="#ED1C24"/></svg>
-              </div>
-              <span>Nagad</span>
-            </button>
-
-            <button type="button" class="pay-option" data-method="Binance">
-              <div class="pay-tick"><i class="fa-solid fa-check"></i></div>
-              <div class="pay-logo-frame binance">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="Binance">
-                  <path fill="#F0B90B" d="M16.624 13.92l2.717 2.716-7.353 7.353-7.352-7.352 2.717-2.717 4.636 4.66 4.635-4.66zm4.637-4.636L24 12l-2.715 2.716L18.568 12l2.693-2.716zm-9.272 0l2.716 2.692-2.717 2.717L9.272 12l2.716-2.715zm-9.273 0L5.41 12l-2.692 2.692L0 12l2.716-2.716zM11.99.01l7.352 7.33-2.717 2.715-4.636-4.636-4.635 4.66-2.717-2.717L11.99.01z"/>
-                </svg>
-              </div>
-              <span>Binance</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label id="lbl-pay" for="inp-pay">Payment Number / ID</label>
-          <input class="input-box" id="inp-pay" type="text" maxlength="50" placeholder="Select payment method first" required>
-        </div>
-
-        <button type="submit" class="primary-btn" id="submit-btn">
-          <i class="fa-solid fa-paper-plane"></i> Submit Entry
-        </button>
-
-        <div class="notice-strip" id="entry-status-note">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>সঠিক তথ্য না দিলে বিজয়ী হলেও পুরস্কার পাবেন না।</span>
-        </div>
-      </form>
     </div>
 
     <!-- Recent Activity Preview -->
@@ -1518,72 +1274,100 @@ a { color: inherit; text-decoration: none; }
     </div>
   </section>
 
-  <!-- PAGE 2: JOIN SECTION -->
-  <section class="page" id="page-join">
+  <!-- NEW TAB PAGE: JOIN / PARTICIPATE (Opens on Join Giveaway click) -->
+  <section class="page" id="page-participate">
+    <!-- Exact Same Banner Carousel at the Top -->
+    <div class="banner-card" id="banner-box-join">
+      <div class="banner-track" id="banner-track-join"></div>
+      <div class="banner-dots" id="banner-dots-join"></div>
+    </div>
+
+    <button type="button" class="back-chip-btn" id="back-home-btn">
+      <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </button>
+
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px;">
+        <div class="hero-logo-orb" style="width:72px;height:72px;border-radius:22px;margin-bottom:10px;">
+          <div class="hero-logo-orb-inner" id="join-tab-logo-slot" style="width:62px;height:62px;border-radius:18px;">
+            <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="joinGiftGrad" x1="10" y1="12" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FDE047"/>
+                  <stop offset="0.55" stop-color="#F59E0B"/>
+                  <stop offset="1" stop-color="#D946EF"/>
+                </linearGradient>
+              </defs>
+              <rect x="14" y="28" width="36" height="24" rx="5" fill="url(#joinGiftGrad)"/>
+              <rect x="10" y="20" width="44" height="9" rx="4" fill="#FBBF24"/>
+              <rect x="29" y="20" width="6" height="32" fill="#FFFBEB"/>
+              <path d="M32 20C27 11 17 11 19 17C20 20 27 20 32 20Z" fill="#FEF08A"/>
+              <path d="M32 20C37 11 47 11 45 17C44 20 37 20 32 20Z" fill="#FEF08A"/>
+            </svg>
+          </div>
+        </div>
+        <h3 style="font-size:19px;font-weight:800;">Free Gift Event Entry</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">আপনার সঠিক নাম এবং Binance UID দিয়ে সাবমিট করুন</p>
+      </div>
+
+      <div id="form-msg" class="alert-box"></div>
+
+      <form id="entry-form">
+        <div class="field-group">
+          <label for="inp-name">আপনার নাম (Full Name)</label>
+          <input class="input-box" id="inp-name" type="text" maxlength="50" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+        </div>
+
+        <div class="field-group">
+          <label for="inp-binance">Binance UID</label>
+          <input class="input-box num-font" id="inp-binance" type="text" maxlength="30" placeholder="আপনার Binance UID দিন" required inputmode="numeric">
+        </div>
+
+        <button type="submit" class="primary-btn" id="submit-btn">
+          <i class="fa-solid fa-paper-plane"></i> Submit Entry
+        </button>
+
+        <div class="notice-strip" id="entry-status-note">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>সঠিক তথ্য না দিলে বিজয়ী হলেও পুরস্কার পাবেন না।</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAGE 2: REFERRAL SYSTEM -->
+  <section class="page" id="page-refer">
     <div class="page-top">
       <div class="page-top-left">
-        <h2>Join Community</h2>
-        <p>অফিসিয়াল চ্যানেলে যুক্ত হয়ে আপডেট ও উইনার প্রুফ দেখুন</p>
+        <h2>Refer &amp; Invite</h2>
+        <p>বন্ধুদের ইনভাইট করুন এবং আপনার রেফারেল সংখ্যা বাড়ান</p>
       </div>
     </div>
 
-    <div class="join-card">
-      <div class="join-top">
-        <div class="join-brand">
-          <div class="join-avatar tg"><i class="fa-brands fa-telegram"></i></div>
-          <div class="join-info">
-            <h4>Official Telegram Channel</h4>
-            <p>গিভঅ্যাওয়ে রেজাল্ট, লাইভ আপডেট ও পেমেন্ট প্রুফ সবার আগে পাবেন।</p>
-          </div>
-        </div>
-        <span class="status-chip not-joined" id="tg-status-chip">
-          <i class="fa-regular fa-circle"></i> Not Joined
-        </span>
+    <div class="ref-hero">
+      <div class="ref-count-badge">
+        <i class="fa-solid fa-users"></i> Total Referrals
       </div>
-
-      <div class="join-actions">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="join-btn" id="telegram-btn">
-          <i class="fa-brands fa-telegram"></i> Join Telegram Channel
-        </a>
-        <button type="button" class="join-btn secondary" id="tg-check-btn">
-          <i class="fa-solid fa-check"></i> Mark Joined
-        </button>
-      </div>
-    </div>
-
-    <div class="join-card">
-      <div class="join-top">
-        <div class="join-brand">
-          <div class="join-avatar yt"><i class="fa-brands fa-youtube"></i></div>
-          <div class="join-info">
-            <h4>@roxff_10M (YouTube)</h4>
-            <p>অফিসিয়াল YouTube চ্যানেল সাবস্ক্রাইব করে নতুন ভিডিও ও গিভঅ্যাওয়ে দেখুন।</p>
-          </div>
-        </div>
-        <span class="status-chip not-joined" id="yt-status-chip">
-          <i class="fa-regular fa-circle"></i> Not Joined
-        </span>
-      </div>
-
-      <div class="join-actions">
-        <a href="https://www.youtube.com/@roxff_10M" target="_blank" rel="noopener noreferrer" class="join-btn yt-btn" id="youtube-btn">
-          <i class="fa-brands fa-youtube"></i> Subscribe @roxff_10M
-        </a>
-        <button type="button" class="join-btn secondary" id="yt-check-btn">
-          <i class="fa-solid fa-check"></i> Subscribed
-        </button>
-      </div>
+      <div class="ref-big-num num-font" id="ref-count">0</div>
+      <p style="font-size:12px;color:var(--muted);margin-top:6px;">
+        আপনার ID: <strong class="num-font" id="ref-user-id-badge" style="color:var(--text);">---</strong>
+      </p>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <h3><i class="fa-solid fa-circle-info" style="color:#c084fc"></i> Join নির্দেশিকা</h3>
+        <h3><i class="fa-solid fa-link" style="color:#e879f9"></i> আপনার রেফারেল লিংক</h3>
       </div>
-      <p style="font-size:13.5px;color:var(--text-2);line-height:1.6;">
-        ১. <strong>Join Telegram Channel</strong> এবং <strong>@roxff_10M</strong> YouTube চ্যানেলে যুক্ত হন।<br>
-        ২. স্ট্যাটাস আপডেট করতে পাশে থাকা চেক বাটনে চাপুন।<br>
-        ৩. ইভেন্ট চালু থাকলে হোম ট্যাবে গিয়ে সঠিক তথ্য দিয়ে এন্ট্রি জমা দিন।
+      <p style="font-size:13px;color:var(--text-2);line-height:1.55;margin-bottom:10px;">
+        নিচের লিংকটি কপি করে বন্ধুদের মাঝে শেয়ার করুন। আপনার লিংকে ক্লিক করে যে বটে জয়েন করবে, সাথে সাথে আপনার রেফার কাউন্ট হবে।
       </p>
+      <div class="ref-link-row">
+        <input type="text" class="input-box" id="ref-link-input" readonly value="Loading...">
+        <button type="button" class="ref-copy-btn" id="copy-ref-btn"><i class="fa-regular fa-copy"></i> Copy</button>
+      </div>
+      <button type="button" class="ref-share-btn" id="share-ref-btn">
+        <i class="fa-solid fa-share-nodes"></i> Share Referral Link
+      </button>
     </div>
   </section>
 
@@ -1603,56 +1387,6 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
   </section>
-
-  <!-- PAGE 4: RULES -->
-  <section class="page" id="page-rules">
-    <div class="page-top">
-      <div class="page-top-left">
-        <h2>গিভঅ্যাওয়ে নিয়মাবলি</h2>
-        <p>অংশগ্রহণ করার আগে নিচের নিয়মগুলো ভালোভাবে অনুসরণ করুন</p>
-      </div>
-    </div>
-
-    <div class="rule-item">
-      <div class="rule-badge num-font">01</div>
-      <div class="rule-content">
-        <h4>সম্পূর্ণ ফ্রি এন্ট্রি</h4>
-        <p>এই গিভঅ্যাওয়েতে অংশগ্রহণ করতে কোনো ধরনের টাকা বা ফি লাগবে না। এটি সবার জন্য ১০০% ফ্রি।</p>
-      </div>
-    </div>
-
-    <div class="rule-item">
-      <div class="rule-badge num-font">02</div>
-      <div class="rule-content">
-        <h4>সঠিক ও আসল তথ্য প্রদান</h4>
-        <p>আপনার আসল নাম, ইউটিউব চ্যানেলের সঠিক নাম বা লিংক এবং সচল bKash / Nagad নম্বর অথবা Binance UID সঠিকভাবে দিন।</p>
-      </div>
-    </div>
-
-    <div class="rule-item">
-      <div class="rule-badge num-font">03</div>
-      <div class="rule-content">
-        <h4>টেলিগ্রাম ও ইউটিউব শর্ত</h4>
-        <p>অবশ্যই আমাদের ইউটিউব চ্যানেল (@roxff_10M) সাবস্ক্রাইব করা থাকতে হবে এবং অফিসিয়াল টেলিগ্রাম চ্যানেলে জয়েন থাকতে হবে।</p>
-      </div>
-    </div>
-
-    <div class="rule-item">
-      <div class="rule-badge num-font">04</div>
-      <div class="rule-content">
-        <h4>একজনের জন্য একটিই এন্ট্রি</h4>
-        <p>একজন ব্যক্তি কেবলমাত্র একবারই এন্ট্রি দিতে পারবেন। একই নম্বর বা আইডি দিয়ে একাধিক এন্ট্রি দিলে তা বাতিল হয়ে যাবে।</p>
-      </div>
-    </div>
-
-    <div class="rule-item danger">
-      <div class="rule-badge"><i class="fa-solid fa-triangle-exclamation"></i></div>
-      <div class="rule-content">
-        <h4>গুরুত্বপূর্ণ সতর্কতা</h4>
-        <p>ইভেন্ট শেষ হওয়ার পর ১২ ঘণ্টার Disqualification/Result সময়ে নতুন এন্ট্রি বন্ধ থাকবে এবং ভুল/ভুয়া তথ্য দিলে বিজয়ী হলেও পুরস্কার বাতিল করা হবে।</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- Bottom Navigation -->
@@ -1661,23 +1395,22 @@ a { color: inherit; text-decoration: none; }
     <i class="fa-solid fa-house"></i>
     <span>Home</span>
   </button>
-  <button class="nav-btn" type="button" data-page="join">
-    <i class="fa-solid fa-paper-plane"></i>
-    <span>Join</span>
+  <button class="nav-btn" type="button" data-page="refer">
+    <i class="fa-solid fa-user-plus"></i>
+    <span>Refer</span>
   </button>
   <button class="nav-btn" type="button" data-page="winners">
     <i class="fa-solid fa-trophy"></i>
     <span>Winners</span>
   </button>
-  <button class="nav-btn" type="button" data-page="rules">
-    <i class="fa-solid fa-shield-halved"></i>
-    <span>Rules</span>
-  </button>
 </nav>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import { getFirestore, collection, addDoc, doc, onSnapshot, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+import {
+  getFirestore, collection, addDoc, doc, setDoc, getDoc,
+  onSnapshot, getDocs, query, where, limit, increment
+} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAj5UW69Ed6BNTZ7uKRjXYF5hCsKoWJyeE",
@@ -1693,15 +1426,54 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-const DISQUALIFICATION_MS = 12 * 60 * 60 * 1000;
+const DISQUALIFICATION_MS = 6 * 60 * 60 * 1000; // 6 Hours Lock / Distribution Period
 
-let selectedMethod = "";
 let appConfig = {};
-let bannerTimer = null;
+let bannerTimers = [];
 let countdownTimer = null;
 let toastTimer = null;
 let isEntryWindowOpen = true;
+let giveawayJoinedClicked = false;
 
+/* ---------- Telegram WebApp & User Identity ---------- */
+const tg = window.Telegram?.WebApp || null;
+if (tg) {
+  try {
+    tg.ready();
+    tg.expand();
+  } catch (e) {}
+}
+
+const tgUser = tg?.initDataUnsafe?.user || null;
+
+function getOrCreateVisitorId() {
+  let id = localStorage.getItem("fge_visitor_id");
+  if (!id) {
+    id = "U" + Math.floor(100000000 + Math.random() * 900000000);
+    localStorage.setItem("fge_visitor_id", id);
+  }
+  return id;
+}
+
+const currentUserId = tgUser?.id ? String(tgUser.id) : getOrCreateVisitorId();
+const isRealTgUser = Boolean(tgUser?.id);
+
+// Extract Referral Param (?ref=xxx or Telegram start_param)
+const urlParams = new URLSearchParams(window.location.search);
+const rawRef = tg?.initDataUnsafe?.start_param || urlParams.get("ref") || "";
+const cleanRef = rawRef && rawRef !== currentUserId ? String(rawRef).trim() : "";
+if (cleanRef && !localStorage.getItem("fge_referred_by")) {
+  localStorage.setItem("fge_referred_by", cleanRef);
+}
+const referredById = localStorage.getItem("fge_referred_by") || "";
+
+// Prefill Name if inside Telegram
+if (tgUser) {
+  const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim();
+  if (fullName) $("inp-name").value = fullName;
+}
+
+/* ---------- Toast ---------- */
 function showToast(text, icon = "fa-circle-check") {
   const box = $("toast-box");
   $("toast-text").textContent = text;
@@ -1711,10 +1483,11 @@ function showToast(text, icon = "fa-circle-check") {
   toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
 }
 
-const savedTheme = localStorage.getItem("rox_theme") || "dark";
+/* ---------- Theme ---------- */
+const savedTheme = localStorage.getItem("fge_theme") || "dark";
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("rox_theme", theme);
+  localStorage.setItem("fge_theme", theme);
   $("theme-icon").className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#070210" : "#f3efff");
@@ -1727,83 +1500,206 @@ $("theme-toggle").addEventListener("click", () => {
   showToast(next === "dark" ? "Dark Mode চালু হয়েছে" : "Light Mode চালু হয়েছে");
 });
 
+/* ---------- Navigation ---------- */
 function navigateTo(pageName) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-
   const targetPage = $("page-" + pageName);
   if (targetPage) targetPage.classList.add("active");
-
-  const activeNav = document.querySelector(`.nav-btn[data-page="${pageName}"]`);
+  const navHighlight = pageName === "participate" ? "home" : pageName;
+  const activeNav = document.querySelector(`.nav-btn[data-page="${navHighlight}"]`);
   if (activeNav) activeNav.classList.add("active");
-
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.addEventListener("click", () => navigateTo(btn.dataset.page));
 });
-
 document.querySelectorAll("[data-goto]").forEach(el => {
   el.addEventListener("click", () => navigateTo(el.dataset.goto));
 });
+$("back-home-btn").addEventListener("click", () => navigateTo("home"));
 
-const TG_JOIN_KEY = "rox_tg_joined_state";
-const YT_JOIN_KEY = "rox_yt_joined_state";
+/* ---------- MANDATORY 2-CHANNEL FORCE JOIN SYSTEM ---------- */
+const GATE_CH1_KEY = `fge_gate_ch1_${currentUserId}`;
+const GATE_CH2_KEY = `fge_gate_ch2_${currentUserId}`;
+const GATE_UNLOCKED_KEY = `fge_gate_unlocked_${currentUserId}`;
 
-function renderJoinStatus() {
-  const tgState = localStorage.getItem(TG_JOIN_KEY) || "not-joined";
-  const tgChip = $("tg-status-chip");
-  if (tgChip) {
-    tgChip.className = tgState === "joined" ? "status-chip joined" : "status-chip not-joined";
-    tgChip.innerHTML = tgState === "joined"
-      ? '<i class="fa-solid fa-circle-check"></i> Joined'
-      : '<i class="fa-regular fa-circle"></i> Not Joined';
-  }
+function updateGateUI() {
+  const ch1Done = sessionStorage.getItem(GATE_CH1_KEY) === "1" || localStorage.getItem(GATE_UNLOCKED_KEY) === "1";
+  const ch2Done = sessionStorage.getItem(GATE_CH2_KEY) === "1" || localStorage.getItem(GATE_UNLOCKED_KEY) === "1";
 
-  const ytState = localStorage.getItem(YT_JOIN_KEY) || "not-joined";
-  const ytChip = $("yt-status-chip");
-  if (ytChip) {
-    ytChip.className = ytState === "joined" ? "status-chip joined" : "status-chip not-joined";
-    ytChip.innerHTML = ytState === "joined"
-      ? '<i class="fa-solid fa-circle-check"></i> Joined'
-      : '<i class="fa-regular fa-circle"></i> Not Joined';
+  $("gate-ch1-badge").textContent = ch1Done ? "ভিজিট সম্পন্ন ✓" : "জয়েন করা হয়নি";
+  $("gate-ch1-badge").className = ch1Done ? "done" : "";
+  $("gate-ch1-btn").textContent = ch1Done ? "Joined ✓" : "Join Now";
+  $("gate-ch1-btn").classList.toggle("joined", ch1Done);
+
+  $("gate-ch2-badge").textContent = ch2Done ? "ভিজিট সম্পন্ন ✓" : "জয়েন করা হয়নি";
+  $("gate-ch2-badge").className = ch2Done ? "done" : "";
+  $("gate-ch2-btn").textContent = ch2Done ? "Joined ✓" : "Join Now";
+  $("gate-ch2-btn").classList.toggle("joined", ch2Done);
+}
+
+async function registerBotUser() {
+  const userRef = doc(db, "app_data_users", currentUserId);
+  const existing = await getDoc(userRef);
+
+  const fullName = tgUser
+    ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim()
+    : "";
+
+  if (!existing.exists()) {
+    await setDoc(userRef, {
+      userId: currentUserId,
+      telegramId: isRealTgUser ? String(tgUser.id) : "",
+      username: tgUser?.username || "",
+      name: fullName || "Bot User",
+      referredBy: referredById || "",
+      referralCount: 0,
+      joinedChannels: true,
+      joinedGiveaway: false,
+      createdAt: new Date().toISOString(),
+      lastActive: new Date().toISOString()
+    });
+
+    if (referredById && referredById !== currentUserId) {
+      const refLogRef = doc(db, "app_data_referrals", currentUserId);
+      const refLogSnap = await getDoc(refLogRef);
+      if (!refLogSnap.exists()) {
+        await setDoc(refLogRef, {
+          newUserId: currentUserId,
+          referrerId: referredById,
+          createdAt: new Date().toISOString()
+        });
+        await setDoc(doc(db, "app_data_users", referredById), {
+          userId: referredById,
+          referralCount: increment(1)
+        }, { merge: true });
+      }
+    }
+  } else {
+    await setDoc(userRef, {
+      lastActive: new Date().toISOString(),
+      joinedChannels: true
+    }, { merge: true });
   }
 }
-renderJoinStatus();
 
-$("tg-check-btn").addEventListener("click", () => {
-  localStorage.setItem(TG_JOIN_KEY, "joined");
-  renderJoinStatus();
-  showToast("Telegram Join স্ট্যাটাস Joined হিসেবে সেভ হয়েছে");
+function unlockApp() {
+  localStorage.setItem(GATE_UNLOCKED_KEY, "1");
+  $("force-join-gate").classList.add("hidden");
+  document.body.classList.remove("app-locked");
+  registerBotUser().catch(() => {});
+}
+
+if (localStorage.getItem(GATE_UNLOCKED_KEY) === "1") {
+  unlockApp();
+} else {
+  updateGateUI();
+}
+
+$("gate-ch1-btn").addEventListener("click", (e) => {
+  const href = $("gate-ch1-btn").getAttribute("href");
+  if (!href || href === "#") {
+    e.preventDefault();
+    showToast("Channel 1 লিংক এখনো সেট করা হয়নি", "fa-circle-exclamation");
+    return;
+  }
+  sessionStorage.setItem(GATE_CH1_KEY, "1");
+  setTimeout(updateGateUI, 600);
 });
 
-$("yt-check-btn").addEventListener("click", () => {
-  localStorage.setItem(YT_JOIN_KEY, "joined");
-  renderJoinStatus();
-  showToast("@roxff_10M YouTube স্ট্যাটাস Joined হিসেবে সেভ হয়েছে");
+$("gate-ch2-btn").addEventListener("click", (e) => {
+  const href = $("gate-ch2-btn").getAttribute("href");
+  if (!href || href === "#") {
+    e.preventDefault();
+    showToast("Channel 2 লিংক এখনো সেট করা হয়নি", "fa-circle-exclamation");
+    return;
+  }
+  sessionStorage.setItem(GATE_CH2_KEY, "1");
+  setTimeout(updateGateUI, 600);
 });
 
-document.querySelectorAll(".pay-option").forEach(card => {
-  card.addEventListener("click", () => {
-    document.querySelectorAll(".pay-option").forEach(c => c.classList.remove("selected"));
-    card.classList.add("selected");
-    selectedMethod = card.dataset.method;
+$("gate-verify-btn").addEventListener("click", async () => {
+  const errEl = $("gate-msg");
+  errEl.textContent = "";
 
-    const inpPay = $("inp-pay");
-    if (selectedMethod === "Binance") {
-      $("lbl-pay").textContent = "Binance Pay / UID";
-      inpPay.placeholder = "Enter your Binance UID";
-      inpPay.setAttribute("inputmode", "numeric");
-    } else {
-      $("lbl-pay").textContent = selectedMethod + " Number";
-      inpPay.placeholder = "01XXXXXXXXX";
-      inpPay.setAttribute("inputmode", "tel");
+  const ch1Done = sessionStorage.getItem(GATE_CH1_KEY) === "1";
+  const ch2Done = sessionStorage.getItem(GATE_CH2_KEY) === "1";
+
+  if (!ch1Done || !ch2Done) {
+    errEl.textContent = "দয়া করে প্রথমে ২টি টেলিগ্রাম চ্যানেলেই 'Join Now' বাটনে ক্লিক করে জয়েন করুন!";
+    return;
+  }
+
+  const btn = $("gate-verify-btn");
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
+
+  try {
+    if (appConfig.verifyApiUrl && isRealTgUser) {
+      const resp = await fetch(appConfig.verifyApiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: currentUserId })
+      });
+      const resData = await resp.json();
+      if (!resp.ok || !resData.joined) {
+        throw new Error(resData.message || "আপনি এখনো ২টি চ্যানেলে জয়েন করেননি!");
+      }
     }
-    inpPay.focus();
-  });
+
+    unlockApp();
+    showToast("স্বাগতম! ভেরিফিকেশন সম্পন্ন হয়েছে।");
+  } catch (err) {
+    errEl.textContent = err.message || "ভেরিফিকেশন ব্যর্থ হয়েছে, আবার চেষ্টা করুন।";
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-shield-check"></i> Verify &amp; Enter Bot';
+  }
 });
 
+/* ---------- Referral System UI ---------- */
+function refreshReferralLink() {
+  $("ref-user-id-badge").textContent = currentUserId;
+  const botUser = (appConfig.botUsername || "").replace(/^@/, "").trim();
+  const refUrl = botUser
+    ? `https://t.me/${botUser}?startapp=${encodeURIComponent(currentUserId)}`
+    : `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(currentUserId)}`;
+  $("ref-link-input").value = refUrl;
+}
+refreshReferralLink();
+
+onSnapshot(doc(db, "app_data_users", currentUserId), snap => {
+  if (snap.exists()) {
+    $("ref-count").textContent = snap.data().referralCount || 0;
+  }
+});
+
+$("copy-ref-btn").addEventListener("click", async () => {
+  const link = $("ref-link-input").value;
+  try {
+    await navigator.clipboard.writeText(link);
+    showToast("রেফারেল লিংক কপি হয়েছে!");
+  } catch {
+    $("ref-link-input").select();
+    document.execCommand("copy");
+    showToast("রেফারেল লিংক কপি হয়েছে!");
+  }
+});
+
+$("share-ref-btn").addEventListener("click", () => {
+  const link = $("ref-link-input").value;
+  const text = `🎁 ${$("brand-title").textContent} গিভঅ্যাওয়েতে জয়েন করুন এবং পুরস্কার জিতুন!`;
+  const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+  if (tg?.openTelegramLink) {
+    tg.openTelegramLink(shareUrl);
+  } else {
+    window.open(shareUrl, "_blank", "noopener,noreferrer");
+  }
+});
+
+/* ---------- Config & Dual Banner Rendering (5 Seconds Auto-Slide) ---------- */
 onSnapshot(doc(db, "app_data", "config"), snap => {
   if (!snap.exists()) return;
   appConfig = snap.data();
@@ -1812,37 +1708,37 @@ onSnapshot(doc(db, "app_data", "config"), snap => {
   $("ui-p1").textContent = appConfig.prize1 || 1000;
   $("ui-p2").textContent = appConfig.prize2 || 600;
   $("ui-p3").textContent = appConfig.prize3 || 400;
-  $("telegram-btn").href = appConfig.telegramLink || "#";
-  $("brand-title").textContent = appConfig.brandTitle || "ROX FF_10M";
-  $("brand-sub").textContent = appConfig.brandSub || "Premium Giveaway";
+
+  $("gate-ch1-btn").href = appConfig.telegramLink1 || appConfig.telegramLink || "#";
+  $("gate-ch2-btn").href = appConfig.telegramLink2 || appConfig.telegramLink || "#";
+
+  const rawTitle = (appConfig.brandTitle || "").trim();
+  $("brand-title").textContent = (!rawTitle || /rox|nexora/i.test(rawTitle)) ? "Free Gift Event" : rawTitle;
+  $("brand-sub").textContent = appConfig.brandSub || "Official Giveaway Hub";
 
   if (appConfig.logoURL) {
     $("brand-logo").innerHTML = `<img src="${appConfig.logoURL}" alt="Brand Logo">`;
+    $("gate-logo-slot").innerHTML = `<img src="${appConfig.logoURL}" alt="Brand Logo">`;
+    $("join-tab-logo-slot").innerHTML = `<img src="${appConfig.logoURL}" alt="Brand Logo">`;
   }
+
+  refreshReferralLink();
 
   const bannersToRender = Array.isArray(appConfig.bannerImages)
     ? appConfig.bannerImages.slice(0, 5)
     : [];
-  const sliderCfg = appConfig.bannerSlider && typeof appConfig.bannerSlider === "object"
-    ? appConfig.bannerSlider
-    : { autoSlide: true, intervalSec: 4 };
-
-  renderBanners(bannersToRender, sliderCfg);
+  renderAllBanners(bannersToRender);
   startCountdown(appConfig.endTime);
 });
 
-function renderBanners(banners, sliderCfg = { autoSlide: true, intervalSec: 4 }) {
-  const box = $("banner-box");
-  const track = $("banner-track");
-  const dots = $("banner-dots");
+function initBannerInstance(boxId, trackId, dotsId, validBanners) {
+  const box = $(boxId);
+  const track = $(trackId);
+  const dots = $(dotsId);
+  if (!box || !track || !dots) return;
+
   track.innerHTML = "";
   dots.innerHTML = "";
-
-  if (bannerTimer) clearInterval(bannerTimer);
-
-  const validBanners = Array.isArray(banners)
-    ? banners.map(item => (typeof item === "string" ? item.trim() : String(item?.image || "").trim())).filter(Boolean).slice(0, 5)
-    : [];
 
   if (validBanners.length === 0) {
     box.style.display = "none";
@@ -1854,7 +1750,7 @@ function renderBanners(banners, sliderCfg = { autoSlide: true, intervalSec: 4 })
   validBanners.forEach((imageUrl, i) => {
     const slide = document.createElement("div");
     slide.className = "banner-slide";
-    slide.innerHTML = `<img src="${imageUrl}" alt="Giveaway Banner ${i + 1}">`;
+    slide.innerHTML = `<img src="${imageUrl}" alt="Event Banner ${i + 1}">`;
     track.appendChild(slide);
 
     const dot = document.createElement("button");
@@ -1866,6 +1762,7 @@ function renderBanners(banners, sliderCfg = { autoSlide: true, intervalSec: 4 })
   });
 
   let current = 0;
+  let localTimer = null;
   track.style.transform = "translateX(0%)";
 
   function moveSlide(index) {
@@ -1874,16 +1771,14 @@ function renderBanners(banners, sliderCfg = { autoSlide: true, intervalSec: 4 })
     dots.querySelectorAll(".banner-dot").forEach((d, i) => d.classList.toggle("active", i === current));
   }
 
-  const autoSlide = sliderCfg.autoSlide !== false;
-  const delayMs = Math.max(2, Math.min(30, Number(sliderCfg.intervalSec) || 4)) * 1000;
-
   function restartTimer() {
-    if (bannerTimer) clearInterval(bannerTimer);
-    if (!autoSlide || validBanners.length <= 1) return;
-    bannerTimer = setInterval(() => {
+    if (localTimer) clearInterval(localTimer);
+    if (validBanners.length <= 1) return;
+    localTimer = setInterval(() => {
       current = (current + 1) % validBanners.length;
       moveSlide(current);
-    }, delayMs);
+    }, 5000); // Strictly 5 seconds
+    bannerTimers.push(localTimer);
   }
 
   let startX = 0;
@@ -1902,13 +1797,21 @@ function renderBanners(banners, sliderCfg = { autoSlide: true, intervalSec: 4 })
   restartTimer();
 }
 
+function renderAllBanners(banners) {
+  bannerTimers.forEach(t => clearInterval(t));
+  bannerTimers = [];
+
+  const validBanners = Array.isArray(banners)
+    ? banners.map(item => (typeof item === "string" ? item.trim() : String(item?.image || "").trim())).filter(Boolean).slice(0, 5)
+    : [];
+
+  initBannerInstance("banner-box", "banner-track", "banner-dots", validBanners);
+  initBannerInstance("banner-box-join", "banner-track-join", "banner-dots-join", validBanners);
+}
+
+/* ---------- Countdown (6-Hour Distribution/Lock Period) ---------- */
 function setDigit(el, val) {
-  if (el.textContent !== val) {
-    el.textContent = val;
-    el.classList.remove("tick-anim");
-    void el.offsetWidth;
-    el.classList.add("tick-anim");
-  }
+  if (el.textContent !== val) el.textContent = val;
 }
 
 function setCountdownDisplay(ms) {
@@ -1939,6 +1842,7 @@ function startCountdown(endTime) {
       $("header-status").classList.remove("closed");
       $("status-badge").className = "status-badge";
       $("status-badge").innerHTML = '<i class="fa-solid fa-circle-check"></i><span>GIVEAWAY ACTIVE</span>';
+      $("join-giveaway-btn").disabled = false;
       $("submit-btn").disabled = false;
       note.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>সঠিক তথ্য না দিলে বিজয়ী হলেও পুরস্কার পাবেন না।</span>';
       setCountdownDisplay(end - now);
@@ -1948,26 +1852,28 @@ function startCountdown(endTime) {
     if (now < disqEnd) {
       isEntryWindowOpen = false;
       panel.classList.add("tv-alert");
-      $("countdown-title").textContent = "১২ ঘণ্টার Disqualification / Result সময় বাকি";
-      $("header-status-text").textContent = "12h Hold";
+      $("countdown-title").textContent = "৬ ঘণ্টার Distribution / Lock সময় বাকি";
+      $("header-status-text").textContent = "6h Hold";
       $("header-status").classList.add("closed");
       $("status-badge").className = "status-badge closed";
-      $("status-badge").innerHTML = '<i class="fa-solid fa-hourglass-half"></i><span>12H RESULT &amp; LOCK</span>';
+      $("status-badge").innerHTML = '<i class="fa-solid fa-hourglass-half"></i><span>6H DISTRIBUTION &amp; LOCK</span>';
+      $("join-giveaway-btn").disabled = true;
       $("submit-btn").disabled = true;
-      note.innerHTML = '<i class="fa-solid fa-lock"></i><span>১২ ঘণ্টার সময় শেষ না হওয়া পর্যন্ত নতুন ইভেন্টে জয়েন করা যাবে না।</span>';
+      note.innerHTML = '<i class="fa-solid fa-lock"></i><span>৬ ঘণ্টার ডিস্ট্রিবিউশন সময় শেষ না হওয়া পর্যন্ত নতুন এন্ট্রি দেওয়া যাবে না।</span>';
       setCountdownDisplay(disqEnd - now);
       return;
     }
 
     isEntryWindowOpen = true;
     panel.classList.remove("tv-alert");
-    $("countdown-title").textContent = "১২ ঘণ্টার সময় শেষ — পরবর্তী এন্ট্রি প্রস্তুত";
+    $("countdown-title").textContent = "৬ ঘণ্টার সময় শেষ — পরবর্তী এন্ট্রি প্রস্তুত";
     $("header-status-text").textContent = "Ready";
     $("header-status").classList.remove("closed");
     $("status-badge").className = "status-badge";
     $("status-badge").innerHTML = '<i class="fa-solid fa-unlock"></i><span>NEXT ENTRY OPEN</span>';
+    $("join-giveaway-btn").disabled = false;
     $("submit-btn").disabled = false;
-    note.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>১২ ঘণ্টার সময় শেষ হয়েছে। এখন পরবর্তী এন্ট্রি দিতে পারবেন।</span>';
+    note.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>এখন নতুন এন্ট্রি দিতে পারবেন।</span>';
     setCountdownDisplay(0);
   }
 
@@ -1975,65 +1881,140 @@ function startCountdown(endTime) {
   countdownTimer = setInterval(update, 1000);
 }
 
+/* ---------- Join Giveaway Button -> Opens New Tab (#page-participate) ---------- */
+$("join-giveaway-btn").addEventListener("click", () => {
+  if (!isEntryWindowOpen) {
+    showToast("৬ ঘণ্টার ডিস্ট্রিবিউশন চলাকালীন এন্ট্রি বন্ধ আছে!", "fa-lock");
+    return;
+  }
+  giveawayJoinedClicked = true;
+  navigateTo("participate");
+  setDoc(doc(db, "app_data_users", currentUserId), {
+    joinedGiveaway: true,
+    lastActive: new Date().toISOString()
+  }, { merge: true }).catch(() => {});
+});
+
+/* ---------- Success Overlay ---------- */
+function showSuccessOverlay(name, binanceUid) {
+  const overlay = $("success-overlay");
+  $("success-msg").textContent = `আপনার এন্ট্রি সফলভাবে জমা হয়েছে, ${name}!`;
+  $("success-uid-display").textContent = `Binance UID: ${binanceUid}`;
+  overlay.classList.add("show");
+
+  const colors = ['#fbbf24','#d946ef','#8b5cf6','#38bdf8','#10b981','#f43f5e'];
+  for (let i = 0; i < 36; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    const size = 6 + Math.random() * 8;
+    piece.style.width = size + 'px';
+    piece.style.height = size + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    piece.style.animationDelay = (Math.random() * 0.6) + 's';
+    overlay.appendChild(piece);
+    setTimeout(() => piece.remove(), 4000);
+  }
+}
+
+$("success-close-btn").addEventListener("click", () => {
+  $("success-overlay").classList.remove("show");
+  navigateTo("home");
+});
+
+/* ---------- Entry Form Submission (Only Name + Binance UID) ---------- */
 $("entry-form").addEventListener("submit", async e => {
   e.preventDefault();
   const msg = $("form-msg");
   msg.className = "alert-box";
   msg.innerHTML = "";
 
+  if (!giveawayJoinedClicked) {
+    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>প্রথমে Home থেকে "Join Giveaway" বাটনে ক্লিক করে আসুন!</span>';
+    msg.className = "alert-box error show";
+    return;
+  }
+
   if (!isEntryWindowOpen) {
-    msg.innerHTML = '<i class="fa-solid fa-lock"></i><span>১২ ঘণ্টার Disqualification সময় চলাকালীন নতুন এন্ট্রি দেওয়া যাবে না।</span>';
+    msg.innerHTML = '<i class="fa-solid fa-lock"></i><span>৬ ঘণ্টার ডিস্ট্রিবিউশন সময় চলাকালীন নতুন এন্ট্রি দেওয়া যাবে না।</span>';
     msg.className = "alert-box error show";
     return;
   }
 
   const name = $("inp-name").value.trim();
-  const yt = $("inp-yt").value.trim();
-  const payId = $("inp-pay").value.trim();
+  const binanceUid = $("inp-binance").value.trim();
 
-  if (!name || !yt || !selectedMethod || !payId) {
-    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>দয়া করে পেমেন্ট মেথড সিলেক্ট করে সব ঘর পূরণ করুন।</span>';
+  if (!name || !binanceUid) {
+    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>দয়া করে আপনার নাম এবং Binance UID পূরণ করুন।</span>';
+    msg.className = "alert-box error show";
+    return;
+  }
+
+  const roundKey = String(appConfig.endTime || "default");
+  if (localStorage.getItem("fge_entered_round") === roundKey) {
+    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i><span>আপনি ইতিমধ্যে এই রাউন্ডে এন্ট্রি দিয়েছেন!</span>';
     msg.className = "alert-box error show";
     return;
   }
 
   $("submit-btn").disabled = true;
-  $("submit-btn").classList.add("submitting");
-  $("submit-btn").innerHTML = '<i class="fa-solid fa-shield-halved fa-spin"></i> Verifying Entry...';
+  $("submit-btn").innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
 
   try {
     const entriesRef = collection(db, "app_data_entries");
-    const dup = await getDocs(query(entriesRef, where("payIdNormalized", "==", payId.toLowerCase()), limit(1)));
-    if (!dup.empty) throw new Error("এই পেমেন্ট নম্বর/আইডি দিয়ে আগেই এন্ট্রি দেওয়া হয়েছে!");
+    const autoTelegramId = isRealTgUser ? String(tgUser.id) : currentUserId;
+
+    // Duplicate user check
+    const dupUser = await getDocs(query(entriesRef, where("userId", "==", currentUserId), limit(1)));
+    if (!dupUser.empty) {
+      throw new Error("আপনি ইতিমধ্যে এন্ট্রি দিয়েছেন!");
+    }
+
+    // Duplicate Binance UID check
+    const dupUid = await getDocs(query(entriesRef, where("binanceUid", "==", binanceUid), limit(1)));
+    if (!dupUid.empty) {
+      throw new Error("এই Binance UID দিয়ে আগেই এন্ট্রি দেওয়া হয়েছে!");
+    }
 
     await addDoc(entriesRef, {
       name,
-      youtube: yt,
-      method: selectedMethod,
-      payId,
-      payIdNormalized: payId.toLowerCase(),
+      telegramId: autoTelegramId,
+      telegramUsername: tgUser?.username || "",
+      userId: currentUserId,
+      binanceUid,
+      method: "Binance",
+      referredBy: referredById || "",
+      joinedGiveaway: true,
       timestamp: new Date().toISOString(),
       status: "pending"
     });
 
+    await setDoc(doc(db, "app_data_users", currentUserId), {
+      name,
+      telegramId: autoTelegramId,
+      binanceUid,
+      joinedGiveaway: true,
+      lastActive: new Date().toISOString()
+    }, { merge: true });
+
+    localStorage.setItem("fge_entered_round", roundKey);
+
     msg.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>অভিনন্দন! আপনার এন্ট্রি সফলভাবে জমা হয়েছে।</span>';
     msg.className = "alert-box success show";
-    showToast("এন্ট্রি সফলভাবে জমা হয়েছে!");
-    $("entry-form").reset();
-    document.querySelectorAll(".pay-option").forEach(c => c.classList.remove("selected"));
-    selectedMethod = "";
-    $("lbl-pay").textContent = "Payment Number / ID";
-    $("inp-pay").placeholder = "Select payment method first";
+    $("inp-binance").value = "";
+    showSuccessOverlay(name, binanceUid);
   } catch (err) {
     msg.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i><span>${err.message || "সমস্যা হয়েছে, আবার চেষ্টা করুন।"}</span>`;
     msg.className = "alert-box error show";
   } finally {
     $("submit-btn").disabled = !isEntryWindowOpen;
-    $("submit-btn").classList.remove("submitting");
     $("submit-btn").innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Entry';
   }
 });
 
+/* ---------- Winners ---------- */
 onSnapshot(collection(db, "app_data_winners"), snap => {
   const list = $("winners-list");
   const recentBox = $("recent-activity-list");
@@ -2057,7 +2038,7 @@ onSnapshot(collection(db, "app_data_winners"), snap => {
 
   sortedDocs.forEach((docItem, idx) => {
     const w = docItem.data();
-    const maskedId = w.payId && w.payId.length > 4 ? w.payId.slice(0, 4) + "***" : "***";
+    const maskedId = w.binanceUid && w.binanceUid.length > 4 ? w.binanceUid.slice(0, 4) + "***" : "***";
 
     const div = document.createElement("div");
     div.className = "winner-card";
@@ -2066,10 +2047,10 @@ onSnapshot(collection(db, "app_data_winners"), snap => {
         <div class="winner-rank num-font">#${w.rank}</div>
         <div>
           <div class="winner-name">${w.name} <i class="fa-solid fa-circle-check" style="color:var(--accent);font-size:13px;"></i></div>
-          <div class="winner-meta">${w.method} · ${maskedId}</div>
+          <div class="winner-meta">Binance · ${maskedId}</div>
         </div>
       </div>
-      <div class="winner-prize num-font">৳${w.amount}</div>
+      <div class="winner-prize num-font">$${w.amount}</div>
     `;
     list.appendChild(div);
 
@@ -2081,7 +2062,7 @@ onSnapshot(collection(db, "app_data_winners"), snap => {
           <div class="activity-badge num-font">#${w.rank}</div>
           <div>
             <div class="activity-title">${w.name}</div>
-            <div class="activity-sub">Won ৳${w.amount} • ${w.method}</div>
+            <div class="activity-sub">Won $${w.amount} • Binance</div>
           </div>
         </div>
         <span class="activity-time">Winner</span>
