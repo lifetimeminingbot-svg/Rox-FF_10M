@@ -337,6 +337,22 @@ a { color: inherit; text-decoration: none; }
 .giveaway-join-cta { text-align: center; padding: 6px 4px; }
 .giveaway-join-cta h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
 .giveaway-join-cta p { font-size: 13px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+
+/* ========== BUTTON ANIMATIONS ========== */
+@keyframes pulseGlowBtn {
+  0% { box-shadow: 0 0 0 0 rgba(217, 70, 239, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(217, 70, 239, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 70, 239, 0); }
+}
+
+.join-giveaway-btn, .primary-btn, .gate-verify-btn, .ref-share-btn {
+  animation: pulseGlowBtn 2.5s infinite;
+  transition: transform 0.1s ease;
+}
+.join-giveaway-btn:active, .primary-btn:active, .gate-verify-btn:active, .ref-share-btn:active {
+  transform: scale(0.95);
+}
+
 .join-giveaway-btn {
   position: relative; overflow: hidden; width: 100%; padding: 15px 18px; border-radius: 16px;
   background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a0b38; font-size: 16px; font-weight: 800;
@@ -347,8 +363,7 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
   animation: shimmerSweep 2.6s infinite;
 }
-.join-giveaway-btn:active { transform: scale(0.97); }
-.join-giveaway-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.join-giveaway-btn:disabled { opacity: 0.55; cursor: not-allowed; animation: none; }
 
 .field-group { margin-bottom: 14px; }
 .field-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
@@ -369,7 +384,7 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
   animation: shimmerSweep 2.8s infinite;
 }
-.primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.primary-btn:disabled { opacity: 0.55; cursor: not-allowed; animation: none; }
 
 .notice-strip {
   margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
@@ -669,7 +684,7 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
 
-    <!-- Recent Activity (with 10 random fake members) -->
+    <!-- Recent Activity -->
     <div class="card">
       <div class="card-header">
         <h3><i class="fa-solid fa-bolt" style="color:#c084fc"></i> Recent Activity</h3>
@@ -901,8 +916,6 @@ if (cleanRef && !localStorage.getItem("fge_referred_by")) {
 }
 const referredById = localStorage.getItem("fge_referred_by") || "";
 
-// We do NOT redirect or open Chrome. App unlocks inside the Telegram WebApp itself.
-
 if (tgUser) {
   const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim();
   if (fullName) $("inp-name").value = fullName;
@@ -986,7 +999,7 @@ async function registerBotUser() {
   const fullName = tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim() : "";
 
   if (!existing.exists()) {
-    // New user — register and if there's a referrer, count referral
+    // New user — register
     await setDoc(userRef, {
       userId: currentUserId,
       telegramId: isRealTgUser ? String(tgUser.id) : "",
@@ -999,28 +1012,25 @@ async function registerBotUser() {
       createdAt: new Date().toISOString(),
       lastActive: new Date().toISOString()
     });
-
-    // Only count referral if referrer exists and is not self
-    if (referredById && referredById !== currentUserId) {
-      const refLogRef = doc(db, "app_data_referrals", currentUserId);
-      const refLogSnap = await getDoc(refLogRef);
-      if (!refLogSnap.exists()) {
-        // Mark this user as referred exactly once
-        await setDoc(refLogRef, {
-          newUserId: currentUserId,
-          referrerId: referredById,
-          createdAt: new Date().toISOString()
-        });
-        // Increment referrer's count atomically
-        await setDoc(doc(db, "app_data_users", referredById), {
-          userId: referredById,
-          referralCount: increment(1)
-        }, { merge: true });
-      }
-    }
   } else {
-    // Existing user — just update last active
     await setDoc(userRef, { lastActive: new Date().toISOString(), joinedChannels: true }, { merge: true });
+  }
+
+  // Moved referral logic OUTSIDE to ensure even existing users can trigger it if they clicked a ref link
+  if (referredById && referredById !== currentUserId) {
+    const refLogRef = doc(db, "app_data_referrals", currentUserId);
+    const refLogSnap = await getDoc(refLogRef);
+    if (!refLogSnap.exists()) {
+      await setDoc(refLogRef, {
+        newUserId: currentUserId,
+        referrerId: referredById,
+        createdAt: new Date().toISOString()
+      });
+      await setDoc(doc(db, "app_data_users", referredById), {
+        userId: referredById,
+        referralCount: increment(1)
+      }, { merge: true });
+    }
   }
 }
 
@@ -1054,7 +1064,7 @@ $("gate-ch2-btn").addEventListener("click", (e) => {
   if (!openTgChannel(url, GATE_CH2_KEY)) e.preventDefault();
 });
 
-// Auto-verify on load (try to unlock if channels joined)
+// Auto-verify on load
 async function checkChannelMembershipAndUnlock() {
   if (!appConfig.verifyApiUrl || !isRealTgUser) {
     updateGateUI();
@@ -1135,15 +1145,14 @@ $("gate-verify-btn").addEventListener("click", async () => {
 function refreshReferralLink() {
   $("ref-user-id-badge").textContent = currentUserId;
   const botUser = (appConfig.botUsername || "").replace(/^@/, "").trim();
-  // Use ?start= for bot deep link (works inside Telegram, opens bot, not Chrome)
+  // Use ?startapp= for bot deep link (opens bot, not Chrome)
   const refUrl = botUser
-    ? `https://t.me/${botUser}?start=${encodeURIComponent(currentUserId)}`
+    ? `https://t.me/${botUser}?startapp=${encodeURIComponent(currentUserId)}`
     : `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(currentUserId)}`;
   $("ref-link-input").value = refUrl;
 }
 refreshReferralLink();
 
-// Live update referral count
 onSnapshot(doc(db, "app_data_users", currentUserId), snap => {
   if (snap.exists()) {
     $("ref-count").textContent = snap.data().referralCount || 0;
@@ -1197,7 +1206,6 @@ onSnapshot(doc(db, "app_data", "config"), snap => {
   $("brand-title").textContent = (!rawTitle || /rox|nexora/i.test(rawTitle)) ? "Free Gift Event" : rawTitle;
   $("brand-sub").textContent = appConfig.brandSub || "Official Giveaway Hub";
 
-  // SAME LOGO/PROFILE PIC EVERYWHERE
   if (appConfig.logoURL) {
     $("brand-logo").innerHTML = `<img src="${appConfig.logoURL}" alt="Brand Logo">`;
     $("gate-logo-slot").innerHTML = `<img src="${appConfig.logoURL}" alt="Brand Logo">`;
@@ -1441,11 +1449,12 @@ $("entry-form").addEventListener("submit", async e => {
     const entriesRef = collection(db, "app_data_entries");
     const autoTelegramId = isRealTgUser ? String(tgUser.id) : currentUserId;
 
-    const dupUser = await getDocs(query(entriesRef, where("userId", "==", currentUserId), limit(1)));
-    if (!dupUser.empty) throw new Error("You have already submitted an entry!");
+    // Check duplicate for this specific round
+    const dupUser = await getDocs(query(entriesRef, where("userId", "==", currentUserId), where("roundId", "==", roundKey), limit(1)));
+    if (!dupUser.empty) throw new Error("You have already submitted an entry for this round!");
 
-    const dupUid = await getDocs(query(entriesRef, where("binanceUid", "==", binanceUid), limit(1)));
-    if (!dupUid.empty) throw new Error("An entry with this Binance UID already exists!");
+    const dupUid = await getDocs(query(entriesRef, where("binanceUid", "==", binanceUid), where("roundId", "==", roundKey), limit(1)));
+    if (!dupUid.empty) throw new Error("An entry with this Binance UID already exists for this round!");
 
     await addDoc(entriesRef, {
       name,
@@ -1457,7 +1466,8 @@ $("entry-form").addEventListener("submit", async e => {
       referredBy: referredById || "",
       joinedGiveaway: true,
       timestamp: new Date().toISOString(),
-      status: "pending"
+      status: "pending",
+      roundId: roundKey // Add roundId so we can check per round
     });
 
     await setDoc(doc(db, "app_data_users", currentUserId), {
@@ -1483,86 +1493,7 @@ $("entry-form").addEventListener("submit", async e => {
   }
 });
 
-/* ========== 10 RANDOM FAKE MEMBERS / LEADERBOARD ========== */
-const FAKE_NAMES = [
-  "Rakib Hasan", "Sabbir Ahmed", "Tanvir Islam", "Mehedi Hasan", "Arif Hossain",
-  "Nusrat Jahan", "Shakil Khan", "Rasel Mahmud", "Jahid Hasan", "Fahim Faisal",
-  "Sumaiya Akter", "Imran Kabir", "Sohel Rana", "Nayeem Islam", "Tania Sultana"
-];
-
-function randomBinanceUid() {
-  return String(Math.floor(100000000 + Math.random() * 900000000));
-}
-
-function randomPrize() {
-  const prizes = [1000, 600, 400, 250, 150, 100, 80, 50, 30, 20];
-  return prizes[Math.floor(Math.random() * prizes.length)];
-}
-
-function randomTimeAgo() {
-  const mins = Math.floor(1 + Math.random() * 120);
-  if (mins < 60) return mins + "m ago";
-  return Math.floor(mins / 60) + "h ago";
-}
-
-/* Generate exactly 10 fake leaderboard entries (fixed set, not changing) */
-function generateFakeLeaderboard() {
-  const usedNames = new Set();
-  const usedUids = new Set();
-  const entries = [];
-  const shuffledNames = [...FAKE_NAMES].sort(() => Math.random() - 0.5);
-
-  for (let i = 0; i < 10; i++) {
-    let name = shuffledNames[i % shuffledNames.length];
-    while (usedNames.has(name)) name = shuffledNames[Math.floor(Math.random() * shuffledNames.length)];
-    usedNames.add(name);
-
-    let uid = randomBinanceUid();
-    while (usedUids.has(uid)) uid = randomBinanceUid();
-    usedUids.add(uid);
-
-    entries.push({
-      name,
-      binanceUid: uid,
-      amount: randomPrize(),
-      rank: i + 1,
-      timeAgo: randomTimeAgo()
-    });
-  }
-  // Sort by rank so rank 1 is first
-  return entries.sort((a, b) => a.rank - b.rank);
-}
-
-let FAKE_LEADERBOARD = generateFakeLeaderboard();
-
-/* Render fake leaderboard in Recent Activity */
-function renderFakeActivity() {
-  const recentBox = $("recent-activity-list");
-  // Only show if there are no real winners or always show fake?
-  // We'll show fake as base activity. If real winners exist, they'll be prepended separately.
-  recentBox.innerHTML = "";
-
-  FAKE_LEADERBOARD.forEach((fake, idx) => {
-    const act = document.createElement("div");
-    act.className = "activity-item";
-    act.innerHTML = `
-      <div class="activity-left">
-        <div class="activity-badge num-font">#${fake.rank}</div>
-        <div>
-          <div class="activity-title">${fake.name}</div>
-          <div class="activity-sub">Won $${fake.amount} • Binance</div>
-        </div>
-      </div>
-      <span class="activity-time">${fake.timeAgo}</span>
-    `;
-    recentBox.appendChild(act);
-  });
-}
-
-/* Initially render fake activity */
-renderFakeActivity();
-
-/* ---------- Winners (Real data merges with fake if real exists) ---------- */
+/* ---------- Winners ---------- */
 onSnapshot(collection(db, "app_data_winners"), snap => {
   const list = $("winners-list");
   const recentBox = $("recent-activity-list");
@@ -1571,8 +1502,7 @@ onSnapshot(collection(db, "app_data_winners"), snap => {
 
   if (snap.empty) {
     list.innerHTML = `<div class="empty-box"><i class="fa-solid fa-trophy"></i><p>No winners have been announced yet.</p></div>`;
-    // Show fake activity as fallback
-    renderFakeActivity();
+    recentBox.innerHTML = `<div class="empty-box" style="padding:20px 12px;"><p>Recent updates will appear here once winners are announced.</p></div>`;
     return;
   }
 
@@ -1612,28 +1542,6 @@ onSnapshot(collection(db, "app_data_winners"), snap => {
       recentBox.appendChild(act);
     }
   });
-
-  // If fewer than 3 real winners, fill with fake activity
-  if (sortedDocs.length < 3) {
-    const needed = 3 - sortedDocs.length;
-    for (let i = 0; i < needed; i++) {
-      const fake = FAKE_LEADERBOARD[i];
-      if (!fake) break;
-      const act = document.createElement("div");
-      act.className = "activity-item";
-      act.innerHTML = `
-        <div class="activity-left">
-          <div class="activity-badge num-font">#${fake.rank}</div>
-          <div>
-            <div class="activity-title">${fake.name}</div>
-            <div class="activity-sub">Won $${fake.amount} • Binance</div>
-          </div>
-        </div>
-        <span class="activity-time">${fake.timeAgo}</span>
-      `;
-      recentBox.appendChild(act);
-    }
-  }
 });
 </script>
 </body>
