@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#070210">
-<title>Free Gift Event | Official Giveaway</title>
+<title>Apex Loot | Official Giveaway</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -512,28 +512,28 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
     <h2>Join Channels First</h2>
-    <p class="gate-desc">To enter the <strong>Free Gift Event</strong> bot, you must join the 2 official Telegram channels below.</p>
+    <p class="gate-desc">To enter the <strong>Apex Loot</strong> giveaway, you must join the 2 official Telegram channels below.</p>
 
     <div class="gate-channel-card">
       <div class="gate-ch-left">
         <div class="gate-ch-icon"><i class="fa-brands fa-telegram"></i></div>
         <div class="gate-ch-info">
-          <strong id="gate-ch1-title">Official Channel 1 (@roxff_10m)</strong>
+          <strong id="gate-ch1-title">Official Channel 1 (@chanel2wallat)</strong>
           <span id="gate-ch1-badge">Not Joined</span>
         </div>
       </div>
-      <a href="https://t.me/roxff_10m" target="_blank" rel="noopener noreferrer" class="gate-join-link" id="gate-ch1-btn">Join Now</a>
+      <a href="https://t.me/chanel2wallat" target="_blank" rel="noopener noreferrer" class="gate-join-link" id="gate-ch1-btn">Join Now</a>
     </div>
 
     <div class="gate-channel-card">
       <div class="gate-ch-left">
         <div class="gate-ch-icon"><i class="fa-brands fa-telegram"></i></div>
         <div class="gate-ch-info">
-          <strong id="gate-ch2-title">Official Channel 2</strong>
+          <strong id="gate-ch2-title">Official Channel 2 (@trueplaychannel1)</strong>
           <span id="gate-ch2-badge">Not Joined</span>
         </div>
       </div>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="gate-join-link" id="gate-ch2-btn">Join Now</a>
+      <a href="https://t.me/trueplaychannel1" target="_blank" rel="noopener noreferrer" class="gate-join-link" id="gate-ch2-btn">Join Now</a>
     </div>
 
     <button type="button" class="gate-verify-btn" id="gate-verify-btn">
@@ -574,7 +574,7 @@ a { color: inherit; text-decoration: none; }
       </svg>
     </div>
     <div class="brand-meta">
-      <h1 id="brand-title">Free Gift Event</h1>
+      <h1 id="brand-title">Apex Loot</h1>
       <p id="brand-sub">Official Giveaway Hub</p>
     </div>
   </div>
@@ -729,7 +729,7 @@ a { color: inherit; text-decoration: none; }
             </svg>
           </div>
         </div>
-        <h3 style="font-size:19px;font-weight:800;">Free Gift Event Entry</h3>
+        <h3 style="font-size:19px;font-weight:800;">Apex Loot Entry</h3>
         <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">Submit with your correct name and Binance UID</p>
       </div>
 
@@ -865,8 +865,8 @@ enableIndexedDbPersistence(db).catch((err) => {
 const $ = id => document.getElementById(id);
 const DISQUALIFICATION_MS = 6 * 60 * 60 * 1000; // 6 Hours Lock / Distribution Period
 
-const DEFAULT_CHANNEL_1 = "https://t.me/roxff_10m";
-const DEFAULT_CHANNEL_2 = "";
+const DEFAULT_CHANNEL_1 = "https://t.me/chanel2wallat";
+const DEFAULT_CHANNEL_2 = "https://t.me/trueplaychannel1";
 
 let appConfig = {};
 let bannerTimers = [];
@@ -905,12 +905,10 @@ const currentUserId = tgUser?.id ? String(tgUser.id) : getOrCreateVisitorId();
 const isRealTgUser = Boolean(tgUser?.id);
 
 /* ========== REFERRAL FIX: OPEN INSIDE BOT, NOT CHROME ========== */
-// Capture ref from start_param (bot deep link) or ?ref= (web fallback)
 const urlParams = new URLSearchParams(window.location.search);
 const rawRef = tg?.initDataUnsafe?.start_param || urlParams.get("ref") || "";
 const cleanRef = rawRef && rawRef !== currentUserId ? String(rawRef).trim() : "";
 
-// Store referrer ONLY on first visit (so refresh doesn't overwrite)
 if (cleanRef && !localStorage.getItem("fge_referred_by")) {
   localStorage.setItem("fge_referred_by", cleanRef);
 }
@@ -999,7 +997,6 @@ async function registerBotUser() {
   const fullName = tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim() : "";
 
   if (!existing.exists()) {
-    // New user — register
     await setDoc(userRef, {
       userId: currentUserId,
       telegramId: isRealTgUser ? String(tgUser.id) : "",
@@ -1016,7 +1013,7 @@ async function registerBotUser() {
     await setDoc(userRef, { lastActive: new Date().toISOString(), joinedChannels: true }, { merge: true });
   }
 
-  // Moved referral logic OUTSIDE to ensure even existing users can trigger it if they clicked a ref link
+  // Referral logic
   if (referredById && referredById !== currentUserId) {
     const refLogRef = doc(db, "app_data_referrals", currentUserId);
     const refLogSnap = await getDoc(refLogRef);
@@ -1145,7 +1142,6 @@ $("gate-verify-btn").addEventListener("click", async () => {
 function refreshReferralLink() {
   $("ref-user-id-badge").textContent = currentUserId;
   const botUser = (appConfig.botUsername || "").replace(/^@/, "").trim();
-  // Use ?startapp= for bot deep link (opens bot, not Chrome)
   const refUrl = botUser
     ? `https://t.me/${botUser}?startapp=${encodeURIComponent(currentUserId)}`
     : `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(currentUserId)}`;
@@ -1199,11 +1195,11 @@ onSnapshot(doc(db, "app_data", "config"), snap => {
   $("gate-ch1-btn").href = link1;
   $("gate-ch2-btn").href = (link2.toLowerCase() !== link1.toLowerCase()) ? link2 : "#";
 
-  $("gate-ch1-title").textContent = appConfig.channel1Name || "Official Channel 1 (@roxff_10m)";
-  $("gate-ch2-title").textContent = appConfig.channel2Name || "Official Channel 2";
+  $("gate-ch1-title").textContent = appConfig.channel1Name || "Official Channel 1 (@chanel2wallat)";
+  $("gate-ch2-title").textContent = appConfig.channel2Name || "Official Channel 2 (@trueplaychannel1)";
 
   const rawTitle = (appConfig.brandTitle || "").trim();
-  $("brand-title").textContent = (!rawTitle || /rox|nexora/i.test(rawTitle)) ? "Free Gift Event" : rawTitle;
+  $("brand-title").textContent = (!rawTitle || /rox|nexora|free gift/i.test(rawTitle)) ? "Apex Loot" : rawTitle;
   $("brand-sub").textContent = appConfig.brandSub || "Official Giveaway Hub";
 
   if (appConfig.logoURL) {
@@ -1449,7 +1445,6 @@ $("entry-form").addEventListener("submit", async e => {
     const entriesRef = collection(db, "app_data_entries");
     const autoTelegramId = isRealTgUser ? String(tgUser.id) : currentUserId;
 
-    // Check duplicate for this specific round
     const dupUser = await getDocs(query(entriesRef, where("userId", "==", currentUserId), where("roundId", "==", roundKey), limit(1)));
     if (!dupUser.empty) throw new Error("You have already submitted an entry for this round!");
 
