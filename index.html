@@ -88,14 +88,16 @@ button { cursor: pointer; border: none; background: none; }
 a { color: inherit; text-decoration: none; }
 .num-font { font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif; font-variant-numeric: tabular-nums; }
 
+/* Profile Avatar Style */
 .user-profile-badge {
   display: flex; align-items: center; gap: 8px; background: var(--surface-2);
   padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid var(--border);
 }
 .user-avatar-circle {
-  width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #d946ef);
-  color: white; display: grid; place-items: center; font-size: 12px; font-weight: 800;
+  width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #d946ef);
+  color: white; display: grid; place-items: center; font-size: 12px; font-weight: 800; overflow: hidden;
 }
+.user-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .user-name-text {
   font-size: 12px; font-weight: 700; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-2);
 }
@@ -417,6 +419,20 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(135deg, #0ea5e9, #3b82f6); color: #fff; font-size: 14.5px; font-weight: 800;
   display: flex; align-items: center; justify-content: center; gap: 8px;
 }
+
+/* Leaderboard styles */
+.leaderboard-item {
+  display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; 
+  border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 8px;
+}
+.leaderboard-item.is-me { border-color: var(--gold); background: rgba(251, 191, 36, 0.1); box-shadow: 0 0 10px rgba(251, 191, 36, 0.2); }
+.lb-left { display: flex; align-items: center; gap: 12px; }
+.lb-rank { font-size: 14px; font-weight: 800; color: var(--muted); width: 24px; text-align: center; }
+.lb-rank.top1 { color: #fbbf24; } .lb-rank.top2 { color: #e2e8f0; } .lb-rank.top3 { color: #fb923c; }
+.lb-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center;}
+.lb-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lb-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.lb-count { font-size: 14px; font-weight: 800; color: var(--primary-2); background: var(--surface); padding: 4px 10px; border-radius: 8px;}
 
 .activity-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; margin-bottom: 8px; border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); }
 .activity-item:last-child { margin-bottom: 0; }
@@ -792,6 +808,16 @@ a { color: inherit; text-decoration: none; }
         <i class="fa-solid fa-share-nodes"></i> Share Referral Link
       </button>
     </div>
+
+    <!-- Leaderboard Section -->
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fa-solid fa-ranking-star" style="color:var(--gold)"></i> Top 50 Referrers</h3>
+      </div>
+      <div id="leaderboard-list">
+        <div class="empty-box" style="padding:20px 12px;"><p>Loading Leaderboard...</p></div>
+      </div>
+    </div>
   </section>
 
   <!-- PAGE 3: WINNERS -->
@@ -832,7 +858,7 @@ a { color: inherit; text-decoration: none; }
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import {
   getFirestore, collection, addDoc, doc, setDoc, getDoc,
-  onSnapshot, getDocs, query, where, limit, increment, enableIndexedDbPersistence
+  onSnapshot, getDocs, query, where, limit, increment, enableIndexedDbPersistence, orderBy
 } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 
@@ -855,11 +881,8 @@ signInAnonymously(auth).catch((error) => {
 });
 
 enableIndexedDbPersistence(db).catch((err) => {
-  if (err.code == 'failed-precondition') {
-    console.warn("Offline support won't work in multiple tabs.");
-  } else if (err.code == 'unimplemented') {
-    console.warn("Your browser does not support offline support.");
-  }
+  if (err.code == 'failed-precondition') { console.warn("Offline support won't work in multiple tabs."); }
+  else if (err.code == 'unimplemented') { console.warn("Your browser does not support offline support."); }
 });
 
 const $ = id => document.getElementById(id);
@@ -877,9 +900,7 @@ let giveawayJoinedClicked = false;
 
 /* ---------- Telegram WebApp & User Identity ---------- */
 const tg = window.Telegram?.WebApp || null;
-if (tg) {
-  try { tg.ready(); tg.expand(); } catch (e) {}
-}
+if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 
 const tgUser = tg?.initDataUnsafe?.user || null;
 
@@ -887,7 +908,13 @@ if (tgUser) {
   const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ").trim();
   if (fullName) {
     $("user-name-display").textContent = fullName;
-    $("user-avatar-initial").textContent = fullName.charAt(0).toUpperCase();
+    // Fallback initials
+    const initials = fullName.split(" ").map(n => n[0]).join("").substring(0,2).toUpperCase();
+    $("user-avatar-initial").textContent = initials;
+  }
+  // Load Telegram Profile Picture
+  if (tgUser.photo_url) {
+    $("user-avatar-initial").innerHTML = `<img src="${tgUser.photo_url}" alt="Profile">`;
   }
   $("user-profile-badge").style.display = "flex";
 }
@@ -904,7 +931,6 @@ function getOrCreateVisitorId() {
 const currentUserId = tgUser?.id ? String(tgUser.id) : getOrCreateVisitorId();
 const isRealTgUser = Boolean(tgUser?.id);
 
-/* ========== REFERRAL FIX: OPEN INSIDE BOT, NOT CHROME ========== */
 const urlParams = new URLSearchParams(window.location.search);
 const rawRef = tg?.initDataUnsafe?.start_param || urlParams.get("ref") || "";
 const cleanRef = rawRef && rawRef !== currentUserId ? String(rawRef).trim() : "";
@@ -1002,6 +1028,7 @@ async function registerBotUser() {
       telegramId: isRealTgUser ? String(tgUser.id) : "",
       username: tgUser?.username || "",
       name: fullName || "Bot User",
+      photo_url: tgUser?.photo_url || "",
       referredBy: referredById || "",
       referralCount: 0,
       joinedChannels: true,
@@ -1010,7 +1037,12 @@ async function registerBotUser() {
       lastActive: new Date().toISOString()
     });
   } else {
-    await setDoc(userRef, { lastActive: new Date().toISOString(), joinedChannels: true }, { merge: true });
+    await setDoc(userRef, { 
+      lastActive: new Date().toISOString(), 
+      joinedChannels: true,
+      photo_url: tgUser?.photo_url || "",
+      name: fullName || existing.data().name || "Bot User"
+    }, { merge: true });
   }
 
   // Referral logic
@@ -1175,7 +1207,7 @@ $("share-ref-btn").addEventListener("click", () => {
   else window.open(shareUrl, "_blank", "noopener,noreferrer");
 });
 
-/* ---------- Config & Dual Banner Rendering ---------- */
+/* ========== CONFIG & BANNERS ========== */
 onSnapshot(doc(db, "app_data", "config"), snap => {
   if (!snap.exists()) return;
   appConfig = snap.data();
@@ -1226,11 +1258,7 @@ function initBannerInstance(boxId, trackId, dotsId, validBanners) {
   track.innerHTML = "";
   dots.innerHTML = "";
 
-  if (validBanners.length === 0) {
-    box.style.display = "none";
-    return;
-  }
-
+  if (validBanners.length === 0) { box.style.display = "none"; return; }
   box.style.display = "";
 
   validBanners.forEach((imageUrl, i) => {
@@ -1242,7 +1270,6 @@ function initBannerInstance(boxId, trackId, dotsId, validBanners) {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "banner-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", `Slide ${i + 1}`);
     dot.onclick = () => { moveSlide(i); restartTimer(); };
     dots.appendChild(dot);
   });
@@ -1291,7 +1318,144 @@ function renderAllBanners(banners) {
   initBannerInstance("banner-box-join", "banner-track-join", "banner-dots-join", validBanners);
 }
 
-/* ---------- Countdown (6-Hour Distribution/Lock Period) ---------- */
+/* ========== LEADERBOARD SYSTEM ========== */
+const FOREIGN_NAMES = [
+  "Oliver Smith", "Emma Johnson", "Liam Williams", "Ava Brown", "Noah Jones", 
+  "Sophia Garcia", "Elijah Miller", "Isabella Davis", "James Rodriguez", "Mia Martinez", 
+  "Benjamin Hernandez", "Charlotte Lopez", "Lucas Gonzalez", "Amelia Wilson", "Mason Anderson", 
+  "Harper Thomas", "Ethan Taylor", "Evelyn Moore", "Alexander Jackson", "Abigail Martin"
+];
+
+let fakeLeaderboard = [];
+function generateFakeUsers() {
+  fakeLeaderboard = [];
+  for (let i = 0; i < 50; i++) {
+    const baseName = FOREIGN_NAMES[i % FOREIGN_NAMES.length];
+    const randomSuffix = Math.floor(Math.random() * 99) + 1;
+    fakeLeaderboard.push({
+      id: "fake_" + i,
+      name: `${baseName} ${randomSuffix}`,
+      referralCount: Math.floor(Math.random() * 150) + 100, // Top users get 100-250 referrals
+      avatar: `https://i.pravatar.cc/100?u=fake_${i}`, // Random foreign avatars
+      isMe: false
+    });
+  }
+}
+generateFakeUsers();
+
+async function updateLeaderboard() {
+  const list = $("leaderboard-list");
+  
+  // Fetch real users from DB sorted by referralCount
+  const q = query(collection(db, "app_data_users"), orderBy("referralCount", "desc"), limit(50));
+  const snap = await getDocs(q);
+  
+  let realUsers = [];
+  snap.forEach(d => {
+    const data = d.data();
+    if (data.referralCount > 0 && data.userId !== currentUserId) {
+      realUsers.push({
+        id: data.userId,
+        name: data.name || "Anonymous",
+        referralCount: data.referralCount || 0,
+        avatar: data.photo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name || "U")}&background=random`,
+        isMe: false
+      });
+    }
+  });
+
+  // Get my data
+  const mySnap = await getDoc(doc(db, "app_data_users", currentUserId));
+  let myData = null;
+  if (mySnap.exists()) {
+    const md = mySnap.data();
+    myData = {
+      id: currentUserId,
+      name: md.name || "You",
+      referralCount: md.referralCount || 0,
+      avatar: md.photo_url || tgUser?.photo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(md.name || "U")}&background=random`,
+      isMe: true
+    };
+  }
+
+  // Combine real users, fake users, and me
+  let combined = [...realUsers, ...fakeLeaderboard];
+  if (myData && myData.referralCount > 0) {
+    combined.push(myData);
+  }
+
+  // Sort descending
+  combined.sort((a, b) => b.referralCount - a.referralCount);
+  
+  // Top 50
+  let top50 = combined.slice(0, 50);
+  let myRank = -1;
+  
+  // Check if I am in Top 50
+  const myIndex = top50.findIndex(u => u.isMe);
+  if (myIndex !== -1) {
+    myRank = myIndex + 1;
+  } else if (myData) {
+    // Find my rank in the full list
+    const fullIndex = combined.findIndex(u => u.isMe);
+    if (fullIndex !== -1) myRank = fullIndex + 1;
+  }
+
+  // Render Leaderboard
+  list.innerHTML = "";
+  
+  top50.forEach((user, index) => {
+    const rank = index + 1;
+    let rankClass = "";
+    if (rank === 1) rankClass = "top1";
+    if (rank === 2) rankClass = "top2";
+    if (rank === 3) rankClass = "top3";
+
+    const item = document.createElement("div");
+    item.className = "leaderboard-item" + (user.isMe ? " is-me" : "");
+    item.innerHTML = `
+      <div class="lb-left">
+        <div class="lb-rank ${rankClass}">#${rank}</div>
+        <div class="lb-avatar"><img src="${user.avatar}" onerror="this.src='https://ui-avatars.com/api/?name=U&background=random'"></div>
+        <div class="lb-name">${user.name} ${user.isMe ? '(You)' : ''}</div>
+      </div>
+      <div class="lb-count">${user.referralCount} Ref</div>
+    `;
+    list.appendChild(item);
+  });
+
+  // If I am not in top 50 but have referrals, show me at the bottom
+  if (myRank > 50 && myData) {
+    const item = document.createElement("div");
+    item.className = "leaderboard-item is-me";
+    item.style.marginTop = "10px";
+    item.innerHTML = `
+      <div class="lb-left">
+        <div class="lb-rank">#${myRank}</div>
+        <div class="lb-avatar"><img src="${myData.avatar}" onerror="this.src='https://ui-avatars.com/api/?name=U&background=random'"></div>
+        <div class="lb-name">${myData.name} (You)</div>
+      </div>
+      <div class="lb-count">${myData.referralCount} Ref</div>
+    `;
+    list.appendChild(item);
+  }
+}
+
+// Update leaderboard every 21 seconds
+setInterval(() => {
+  // Randomly fluctuate fake user counts so it looks live
+  fakeLeaderboard.forEach(u => {
+    if (Math.random() > 0.5) {
+      u.referralCount += Math.floor(Math.random() * 3); // +0, +1, or +2
+    }
+  });
+  updateLeaderboard();
+}, 21000);
+
+// Initial load
+updateLeaderboard();
+
+/* ========== COUNTDOWN (6-Hour Distribution/Lock Period) ========== */
 function setDigit(el, val) { if (el.textContent !== val) el.textContent = val; }
 function setCountdownDisplay(ms) {
   const safeMs = Math.max(0, ms);
@@ -1353,6 +1517,13 @@ function startCountdown(endTime) {
     $("join-giveaway-btn").disabled = false;
     $("submit-btn").disabled = false;
     note.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>You can now submit new entries.</span>';
+    
+    // Clear the 6-hour lock so users can enter again
+    const roundKey = String(appConfig.endTime || "default");
+    if (localStorage.getItem("fge_entered_round") === roundKey) {
+      localStorage.removeItem("fge_entered_round");
+    }
+
     setCountdownDisplay(0);
   }
 
@@ -1462,7 +1633,7 @@ $("entry-form").addEventListener("submit", async e => {
       joinedGiveaway: true,
       timestamp: new Date().toISOString(),
       status: "pending",
-      roundId: roundKey // Add roundId so we can check per round
+      roundId: roundKey
     });
 
     await setDoc(doc(db, "app_data_users", currentUserId), {
